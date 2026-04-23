@@ -88,5 +88,3 @@ Gerenciamento de dados pessoais e configurações de segurança.
 - RN07.05: Alterações de senha com senha atual incorreta devem ser bloqueadas com mensagem de erro.
 - RN07.06: Sucesso nas alterações deve exibir mensagem de confirmação e atualizar os dados em tempo real.
 - RN07.07 (Interface): A tela de perfil deve ser organizada em abas separadas para alteração de nome e senha.
-
-*Em caso de divergência entre o comportamento da aplicação e este documento, deve-se priorizar as Regras de Negócio e reportar um Bug.*
