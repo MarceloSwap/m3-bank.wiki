@@ -1,6 +1,6 @@
 # Bem-vindo ao Wiki do M3 Bank
 
-Este é o repositório central de documentação da qualidade e arquitetura do **M3 Bank**, um simulador bancário desenvolvido estritamente como um laboratório prático para **Engenharia de Qualidade e Automação de Testes**.
+Este é o repositório central de documentação da qualidade e arquitetura do **M3 Bank**.
 
 ## Objetivo do Projeto
 Criação de Portifólio. O sistema não busca ser uma aplicação perfeita, mas sim um ambiente realista que contém fluxos complexos e defeitos pontuais injetados intencionalmente. O foco é permitir a aplicação prática do ciclo completo de testes (SDLC): desde a análise de requisitos até a automação E2E e o reporte de bugs.
