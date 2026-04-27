@@ -28,17 +28,3 @@ O objetivo é demonstrar na prática o ciclo completo de **Testes de Software (S
 **Status do Projeto:** Em andamento  
 **Última atualização:** 27 de abril de 2026  
 **Testador:** Marcelo Ferreira
-
----
-
-### O que já foi entregue até o momento
-- Regras de Negócio completas (RN01 a RN07)
-- Plano de Teste detalhado
-- Casos de Teste para RN01, RN03 e RN04
-- Testes de Segurança focados em RN01
-
-**Próximos passos:**
-- Finalizar Casos de Teste (RN02, RN05, RN06, RN07)
-- Executar sessões exploratórias
-- Registrar defeitos reais
-- Iniciar automação E2E
