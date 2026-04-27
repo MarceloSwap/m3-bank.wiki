@@ -26,10 +26,9 @@ Ela serve como guia técnico e metodológico para todas as atividades de teste, 
 - **Testes reativos**: Sessões exploratórias para descobrir comportamentos inesperados.
 
 **Níveis de Teste:**
-1. Testes de Unidade (desenvolvidos pelo time de dev - fora do escopo deste portfólio)
-2. **Testes de Integração / API** (foco principal)
-3. **Testes E2E** (interface completa)
-4. Testes Exploratórios
+1. **Testes de Integração / API** (foco principal)
+2. **Testes E2E** (interface completa)
+3. Testes Exploratórios
 
 ---
 
