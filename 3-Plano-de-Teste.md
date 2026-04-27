@@ -19,7 +19,7 @@ Este documento estabelece o plano geral de testes para o M3 Bank, definindo esco
 Foco principal: **Módulo de Transferências (RN03)**, com cobertura dos principais fluxos da aplicação.
 
 ### 1.2 Referências
-- [1. Regras de Negócio e Requisitos](../Regras-de-Negocio)
+- [1. Regras de Negócio e Requisitos](../1-Regras-de-Negocio)
 - [2. Estratégia de Teste](../2-Estrategia-de-Teste)
 - Casos de Teste (ISO 29119-3)
 - Relatórios de Sessão (SBTM)
