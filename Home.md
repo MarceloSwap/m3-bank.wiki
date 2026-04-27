@@ -1,19 +1,44 @@
-# Bem-vindo ao Wiki do M3 Bank
+# Bem-vindo ao Wiki do M3 Bank 🏦
 
-Este é o repositório central de documentação da qualidade e arquitetura do **M3 Bank**.
+**Projeto de Portfólio – Turma 2**  
+**Mentoria de Testes de Software – Júlio de Lima**
 
-## Objetivo do Projeto
-Criação de Portifólio. O sistema não busca ser uma aplicação perfeita, mas sim um ambiente realista que contém fluxos complexos e defeitos pontuais injetados intencionalmente. O foco é permitir a aplicação prática do ciclo completo de testes (SDLC): desde a análise de requisitos até a automação E2E e o reporte de bugs.
+Este repositório é o **centro de documentação da qualidade** do M3 Bank.  
+O objetivo é demonstrar na prática o ciclo completo de **Testes de Software (SDLC + QA)** em um sistema bancário realista, com regras de negócio complexas e defeitos intencionais injetados.
 
-## Índice da Documentação
-Navegue pelos links abaixo para acompanhar o ciclo de vida da qualidade deste projeto:
+### Objetivo do Projeto
+- Aplicar análise de requisitos
+- Elaborar Estratégia, Plano e Casos de Teste
+- Executar testes manuais e exploratórios (SBTM)
+- Reportar defeitos com evidências
+- Desenvolver automação E2E (Cypress + Supertest)
+- Construir um portfólio profissional e completo
 
-* **[1. Regras de Negócio e Requisitos](Regras-de-Negocio)**: Detalhamento do comportamento esperado da aplicação.
-* **[2. Estratégia de Teste](Estrategia-de-Teste)**: Abordagem macro, definição da stack (Cypress, Mocha, Chai, Supertest), tipos de testes e cobertura.
-* **[3. Plano de Teste](Plano-de-Teste)**: Escopo detalhado da sprint/projeto, recursos, ambiente de teste e critérios de aceite.
-* **[4. Casos de Teste](Casos-de-Teste)**: Especificação passo a passo dos cenários BDD/tradicionais que guiarão a automação (caminhos felizes, alternativos e de exceção).
-* **[5. Test Charters](Test-Charters)**: Missões documentadas para as sessões de testes exploratórios, baseadas em riscos e heurísticas.
-* **[6. Reporte de Bugs](Reporte-de-Bugs)**: Registro das não conformidades encontradas durante as execuções, com evidências, logs e passos para reprodução.
+### Índice da Documentação
+
+1. **[1. Regras de Negócio e Requisitos](1-Regras-de-Negocio)** — Fonte da Verdade (RNs detalhadas)
+2. **[2. Estratégia de Teste](2-Estrategia-de-Teste)** — Stack técnica, tipos de teste e abordagem
+3. **[3. Plano de Teste](3-Plano-de-Teste)** — Escopo, cronograma, riscos e critérios de aceite
+4. **[4. Casos de Teste](4-Casos-de-Teste)** — Especificação detalhada baseada em ISO 29119-3
+5. **[5. Testes Exploratórios (Test Charters)](5-Testes-Exploratorios)** — Sessões baseadas em SBTM (John Bach)
+6. **[6. Reporte de Defeitos](6-Reporte-de-Defeitos)** — Registro completo de bugs encontrados
+7. **[7. Relatórios de Execução](7-Relatorios-de-Execucao)** — Resultados e métricas
+8. **[8. Automação de Testes](8-Automacao-de-Testes)** — Scripts Cypress e API tests (em breve)
+
+**Status do Projeto:** Em andamento  
+**Última atualização:** 27 de abril de 2026  
+**Testador:** Marcelo Ferreira
 
 ---
-*Documentação mantida por Marcelo Ferreira de Souza.*
+
+### O que já foi entregue até o momento
+- Regras de Negócio completas (RN01 a RN07)
+- Plano de Teste detalhado
+- Casos de Teste para RN01, RN03 e RN04
+- Testes de Segurança focados em RN01
+
+**Próximos passos:**
+- Finalizar Casos de Teste (RN02, RN05, RN06, RN07)
+- Executar sessões exploratórias
+- Registrar defeitos reais
+- Iniciar automação E2E
