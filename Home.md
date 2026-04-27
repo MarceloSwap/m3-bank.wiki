@@ -16,7 +16,7 @@ O objetivo é demonstrar na prática o ciclo completo de **Testes de Software (S
 
 ### Índice da Documentação
 
-1. **[1. Regras de Negócio e Requisitos](1-Regras-de-Negocio)** — Fonte da Verdade (RNs detalhadas)
+1. **[1. Regras‐de‐Negocio](1‐Regras‐de‐Negocio)** — Fonte da Verdade (RNs detalhadas)
 2. **[2. Estratégia de Teste](2-Estrategia-de-Teste)** — Stack técnica, tipos de teste e abordagem
 3. **[3. Plano de Teste](3-Plano-de-Teste)** — Escopo, cronograma, riscos e critérios de aceite
 4. **[4. Casos de Teste](4-Casos-de-Teste)** — Especificação detalhada baseada em ISO 29119-3
