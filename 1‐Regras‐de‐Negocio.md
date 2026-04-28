@@ -2,32 +2,33 @@
 
 Este documento centraliza todas as regras de negócio, limites de sistema e comportamentos esperados do M3 Bank. Ele serve como a Fonte da Verdade (Source of Truth) para a automação de testes (Cypress, Supertest) e para as sessões de testes exploratórios.
 
-## 1. Autenticação e Login
-O acesso ao sistema é restrito e gerenciado via tokens JWT (JSON Web Tokens).
-
-- RN01.01: Os campos E-mail e Senha são de preenchimento obrigatório.
-- RN01.02: A tentativa de login com campos vazios deve exibir na UI a mensagem exata: "Usuário e senha precisam ser preenchidos".
-- RN01.03: O sistema não deve autorizar o acesso de credenciais inválidas ou não cadastradas, retornando um erro de autenticação amigável.
-- RN01.04: Após o login com sucesso, o usuário deve ser redirecionado automaticamente para a Home (Dashboard).
-- RN01.05 (API): O token gerado no back-end possui um tempo de expiração estrito de 1 hora. Requisições com tokens expirados ou adulterados devem retornar erro HTTP 401 Unauthorized.
-- RN01.06 (Segurança): Após 3 tentativas de login falhas consecutivas para o mesmo e-mail, o sistema deve exibir a mensagem: "Muitas tentativas falhas. Tente novamente em 5 minutos."
-
-## 2. Cadastro de Contas
+## 1. Cadastro de Contas
 Fluxo de entrada de novos usuários no M3 Bank.
 
-- RN02.01: Os campos Nome, E-mail, Senha e Confirmação de senha são obrigatórios.
-- RN02.02: Validações de campos vazios devem retornar as seguintes mensagens na interface:
+- RN01.01: Os campos Nome, E-mail, Senha e Confirmação de senha são obrigatórios.
+- RN01.02: Validações de campos vazios devem retornar as seguintes mensagens na interface:
   - "Nome não pode ser vazio"
   - "Email não pode ser vazio"
+  - "Email não pode cadastrar um email que já tenha sido cadastrado"
   - "Senha não pode ser vazio"
   - "Confirmar senha não pode ser vazio"
-- RN02.03: As entradas de Senha e Confirmação de senha devem ser exatamente iguais.
-- RN02.04: O formulário possui um toggle/checkbox chamado "Criar conta com saldo":
+- RN01.03: As entradas de Senha e Confirmação de senha devem ser exatamente iguais.
+- RN01.04: O formulário possui um toggle/checkbox chamado "Criar conta com saldo":
   - Se Ativo: A conta é criada com saldo inicial de R$ 1.000,00.
   - Se Inativo: A conta é criada com saldo inicial de R$ 0,00.
-- RN02.05: O sucesso no cadastro deve exibir na tela o número da conta criada, que será usado para recebimento de transferências.
-- RN02.06 (Validação): O campo e-mail deve validar o formato padrão. Entradas inválidas devem ser bloqueadas com a mensagem: "Formato de e-mail inválido".
-- RN02.07 (Força da Senha): A senha deve conter no mínimo 6 caracteres.
+- RN01.05: O sucesso no cadastro deve exibir na tela o número da conta criada, que será usado para recebimento de transferências.
+- RN01.06 (Validação): O campo e-mail deve validar o formato padrão. Entradas inválidas devem ser bloqueadas com a mensagem: "Formato de e-mail inválido".
+- RN01.07 (Força da Senha): A senha deve conter no mínimo 6 caracteres.
+
+## 2. Autenticação e Login
+O acesso ao sistema é restrito e gerenciado via tokens JWT (JSON Web Tokens).
+
+- RN02.01: Os campos E-mail e Senha são de preenchimento obrigatório.
+- RN02.02: A tentativa de login com campos vazios deve exibir na UI a mensagem exata: "Usuário e senha precisam ser preenchidos".
+- RN02.03: O sistema não deve autorizar o acesso de credenciais inválidas ou não cadastradas, retornando um erro de autenticação amigável.
+- RN02.04: Após o login com sucesso, o usuário deve ser redirecionado automaticamente para a Home (Dashboard).
+- RN02.05 (API): O token gerado no back-end possui um tempo de expiração estrito de 1 hora. Requisições com tokens expirados ou adulterados devem retornar erro HTTP 401 Unauthorized.
+- RN02.06 (Segurança): Após 3 tentativas de login falhas consecutivas para o mesmo e-mail, o sistema deve exibir a mensagem: "Muitas tentativas falhas. Tente novamente em 5 minutos."
 
 ## 3. Transferências (Core Business)
 Este é o módulo mais crítico do sistema e possui regras estritas de integridade.
