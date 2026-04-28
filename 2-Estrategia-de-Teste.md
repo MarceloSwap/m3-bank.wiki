@@ -70,9 +70,10 @@ Além dos testes funcionais, a camada de API é submetida a uma rigorosa auditor
 | Infra de Teste      | **Dotenv (.env)** | Gestão de credenciais sensíveis e URLs  |
 
 **Ambiente de Execução:**
-- Local (Docker)
-- Navegadores: Chrome e Firefox
-- Node.js + npm/yarn
+- Local (Máquina Local / Windows)
+- Banco de Dados: MySQL Local
+- Navegador: Google Chrome
+- Node.js + npm
 
 ---
 
