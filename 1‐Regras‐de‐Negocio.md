@@ -9,7 +9,6 @@ Fluxo de entrada de novos usuários no M3 Bank.
 - RN01.02: Validações de campos vazios devem retornar as seguintes mensagens na interface:
   - "Nome não pode ser vazio"
   - "Email não pode ser vazio"
-  - "Email não pode cadastrar um email que já tenha sido cadastrado"
   - "Senha não pode ser vazio"
   - "Confirmar senha não pode ser vazio"
 - RN01.03: As entradas de Senha e Confirmação de senha devem ser exatamente iguais.
