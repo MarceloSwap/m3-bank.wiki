@@ -1,9 +1,7 @@
 # 7. Relatórios de Execução — Resultados e Métricas
 
-**M3 Bank**  
-**Relatórios de Execução de Testes**  
-**Versão:** 1.0  
-**Data:** 27 de abril de 2026  
+**M3 Bank** **Relatórios de Execução de Testes** **Versão:** 1.1  
+**Data:** 28 de abril de 2026  
 **Testador:** Marcelo Ferreira  
 **Mentoria:** Turma 2 – Júlio de Lima
 
@@ -14,104 +12,79 @@
 Esta página centraliza todos os **relatórios de execução** dos testes realizados no M3 Bank.  
 Aqui você encontrará:
 - Resumo consolidado de execução (métricas)
-- Relatórios de execução por módulo
-- Status geral dos testes
-- Evolução ao longo do tempo
+- Relatórios de execução por módulo (Manual e Automatizado)
+- Status geral da saúde da API (VADER Audit)
 
-O objetivo é ter visibilidade clara sobre a qualidade do software e o progresso dos testes.
+O objetivo é fornecer visibilidade clara sobre a qualidade do software e a prontidão para o início da automação E2E.
 
 ---
 
-## 7.1 Dashboard de Métricas Gerais (Atualizado)
+## 7.1 Dashboard de Métricas Gerais (Atualizado - API Automation)
 
-| Métrica                              | Valor Atual     | Meta          | Status     |
+| Métrica                               | Valor Atual     | Meta           | Status     |
 |--------------------------------------|-----------------|---------------|------------|
-| Total de Casos de Teste Criados      | 24              | 40+           | Em andamento |
-| Casos Executados                     | 18              | -             | 75%        |
-| Taxa de Aprovação (Pass Rate)        | 83%             | ≥ 95%         | ⚠️        |
-| Defeitos Encontrados                 | 7               | -             | -          |
-| Defeitos Críticos/Alta Severidade    | 3               | -             | ⚠️        |
+| Total de Testes Automatizados (API)  | 22              | 30+           | Em andamento |
+| Taxa de Aprovação (Pass Rate API)    | 100%            | 100%          | ✅ Concluído |
+| Defeitos Encontrados (Total)         | 10              | -             | -          |
+| Cobertura de Requisitos (RNs API)    | 100%            | 100%          | ✅ Concluído |
 | Sessões Exploratórias Realizadas     | 3               | 8+            | Em andamento |
-| Cobertura de Requisitos (RNs)        | 65%             | 90%+          | Em andamento |
-| Horas de Teste Gastas                | 12h30           | -             | -          |
+| Horas de Teste Gastas (Total)        | 15h30           | -             | -          |
 
-**Última atualização:** 27/04/2026
-
----
-
-## 7.2 Status de Execução por Módulo
-
-| Módulo                    | RNs     | Casos Criados | Casos Executados | Pass | Fail | Bloqueado | Taxa de Sucesso | Status     |
-|---------------------------|---------|---------------|------------------|------|------|-----------|-----------------|------------|
-| Autenticação e Login      | RN01    | 7             | 7                | 6    | 1    | 0         | 86%             | ✅        |
-| Transferências            | RN03    | 10            | 6                | 4    | 2    | 0         | 67%             | ⚠️        |
-| Depósitos                 | RN04    | 7             | 5                | 5    | 0    | 0         | 100%            | ✅        |
-| Cadastro de Contas        | RN02    | 0             | 0                | 0    | 0    | 0         | -               | Planejado  |
-| Pagamentos (Pix)          | RN05    | 0             | 0                | 0    | 0    | 0         | -               | Planejado  |
+**Última atualização:** 28/04/2026
 
 ---
 
-## 7.3 Relatório de Execução Detalhado por Módulo
+## 7.2 Status de Execução por Módulo (Regras de Negócio e Auditoria)
 
-### 7.3.1 Autenticação e Login (RN01)
-
-**Período de Execução:** 27 a 28/04/2026  
-**Casos Executados:** 7/7  
-**Resultado Geral:** 6 Pass | 1 Fail
-
-**Observações:**
-- Bloqueio após 3 tentativas falhas funcionando corretamente.
-- Mensagem para campos vazios está conforme especificação.
-- Ponto de melhoria: Investigar comportamento de token expirado em API.
-
----
-
-### 7.3.2 Transferências (RN03) - Módulo Crítico
-
-**Período de Execução:** 28/04/2026  
-**Casos Executados:** 6/10  
-**Resultado Geral:** 4 Pass | 2 Fail
-
-**Principais Problemas Encontrados:**
-- Inconsistência no pedido de token para valores > R$ 5.000,00
-- Mensagem de erro do limite noturno pouco clara
-
-**Defeitos Relacionados:** DEF-001, DEF-002
+| Módulo | RNs | Testes (Auto) | Pass | Fail | Taxa de Sucesso | Status |
+|---|---|---|---|---|---|---|
+| **Cadastro de Contas** | RN01 | 2 | 2 | 0 | 100% | ✅ API Automatizada |
+| **Autenticação e Login** | RN02 | 2 | 2 | 0 | 100% | ✅ API Automatizada |
+| **Transferências** | RN03 | 2 | 2 | 0 | 100% | ✅ API Automatizada |
+| **Depósitos** | RN04 | 1 | 1 | 0 | 100% | ✅ API Automatizada |
+| **Pagamentos (Pix)** | RN05 | 1 | 1 | 0 | 100% | ✅ API Automatizada |
+| **Extrato e Saldo** | RN06 | 1 | 1 | 0 | 100% | ✅ API Automatizada |
+| **Perfil do Usuário** | RN07 | 2 | 2 | 0 | 100% | ✅ API Automatizada |
+| **Auditoria API (VADER)** | AUDIT01 | 12 | 12 | 0 | 100% | ✅ Auditoria Concluída |
 
 ---
 
-### 7.3.3 Depósitos (RN04)
+## 7.3 Relatórios de Execução Detalhados
 
-**Período de Execução:** 28/04/2026  
-**Casos Executados:** 5/7  
-**Resultado Geral:** 5 Pass | 0 Fail
+### 7.3.1 Automação da API - Regras de Negócio (RN01 a RN07)
+**Período:** 28/04/2026  
+[cite_start]**Resultado:** 10 testes funcionais executados e aprovados.  
+**Destaques:**
+- [cite_start]**Idempotência:** Implementada limpeza cirúrgica no banco de dados via hooks `after`[cite: 750].
+- [cite_start]**Segurança:** Implementação de variáveis de ambiente (.env) para proteção de credenciais do banco MySQL.
+- [cite_start]**Criptografia:** Validação de armazenamento de senhas utilizando hash BCrypt.
 
-**Observações:**  
-Módulo está estável. Depósitos dentro dos limites estão funcionando corretamente. Rollback ainda não testado em cenário de falha.
+### 7.3.2 Auditoria de Resiliência (Heurística VADER)
+**Missão:** Testar a robustez não funcional da API.  
+[cite_start]**Resultado:** 12 testes de segurança e contratos executados e aprovados.  
+**Ganhos:**
+- [cite_start]**Verbs:** Bloqueio de métodos indevidos (GET em rotas POST) retornando 404/405[cite: 796, 799].
+- [cite_start]**Authorization:** Rotas protegidas exigindo token JWT (401) conforme o Swagger[cite: 803, 807, 813, 818].
+- [cite_start]**Data:** Validação de tipagem (ex: impedir string em campos numéricos)[cite: 826, 831].
+- [cite_start]**Errors:** Garantia de que a API trata exceções sem retornar erro 500 (Internal Server Error)[cite: 844].
+- [cite_start]**Responsiveness:** Tempo de resposta dos endpoints críticos abaixo de 200ms[cite: 849].
 
 ---
 
-## 7.4 Template para Novo Relatório de Execução
+## 7.4 Histórico de Execuções Manuais (Legacy)
 
-Use este template sempre que finalizar uma rodada de execução:
+*Os dados abaixo referem-se à primeira rodada exploratória e manual realizada antes da automação.*
 
-```markdown
-### Relatório de Execução - [Módulo] - [Data]
+- **RN01 (Autenticação - Antigo):** 27/04/2026 | [cite_start]6 Pass / 1 Fail (Módulo agora automatizado e corrigido)[cite: 56].
+- **RN03 (Transferências):** 28/04/2026 | [cite_start]4 Pass / 2 Fail (Inconsistência de tokens identificada)[cite: 64].
 
-**Período:** [datas]  
-**Testador:** Marcelo Ferreira
+---
 
-**Resumo:**
-- Casos Planejados: XX
-- Casos Executados: XX
-- Pass: XX | Fail: XX | Bloqueado: XX
-- Taxa de Sucesso: XX%
+## 7.5 Próximos Passos
+1. Iniciar o projeto de automação E2E (Interface) utilizando **Cypress**.
+2. Mapear os elementos de interface (Selectores) para o fluxo de **Cadastro (RN01)**.
+3. Automatizar o Happy Path do Cadastro integrado à validação de banco de dados.
 
-**Defeitos Encontrados:** [quantidade] (links para os defeitos)
-
-**Observações e Riscos:**
-- (I) ...
-- (R) ...
-
-**Próximos Passos:**
-- ...
+---
+**Elaborado por:** Marcelo Ferreira  
+**Data:** 28/04/2026
