@@ -1,9 +1,7 @@
 # 4. Casos de Teste
 
-**M3 Bank**  
-**Casos de Teste**  
-**Versão:** 1.0  
-**Data:** 27 de abril de 2026  
+**M3 Bank** **Casos de Teste** **Versão:** 1.1  
+**Data:** 28 de abril de 2026  
 **Testador:** Marcelo Ferreira  
 **Baseado em:** ISO/IEC/IEEE 29119-3
 
@@ -18,39 +16,54 @@ Todos os casos seguem o template oficial da ISO 29119-3, com rastreabilidade cla
 
 | Módulo                  | RNs Cobertas          | Quantidade de Casos | Prioridade Principal | Status          |
 |-------------------------|-----------------------|---------------------|----------------------|-----------------|
-| Autenticação e Login    | RN01                  | 7                   | Alta                 | Concluído       |
+| Cadastro de Contas      | RN01                  | 7                   | Alta                 | Em andamento    |
+| Autenticação e Login    | RN02                  | 7                   | Alta                 | Concluído       |
 | Transferências          | RN03                  | 10                  | Alta                 | Concluído       |
 | Depósitos               | RN04                  | 7                   | Média/Alta           | Concluído       |
-| Cadastro de Contas      | RN02                  | Em breve            | Média                | Planejado       |
 | Pagamentos (Pix)        | RN05                  | Em breve            | Média                | Planejado       |
 
-**Próximos módulos:** RN02, RN05, RN06 e RN07.
+**Próximos módulos:** RN05, RN06 e RN07.
 
 ---
 
-## 4.1 Autenticação e Login (RN01)
+## 4.1 Cadastro de Contas (RN01)
 
 ### Tabela de Rastreabilidade - RN01
 
 | ID Caso          | Título                                                      | Prioridade | RN Rastreada              |
 |------------------|-------------------------------------------------------------|------------|---------------------------|
-| CT-RN01-01       | Login bem-sucedido com credenciais válidas                  | Alta       | RN01.01, RN01.04          |
-| CT-RN01-02       | Login com campos vazios                                     | Alta       | RN01.02                   |
-| CT-RN01-03       | Login com credenciais inválidas                             | Alta       | RN01.03                   |
-| CT-RN01-04       | Bloqueio após 3 tentativas falhas                           | Alta       | RN01.06                   |
-| CT-RN01-05       | Expiração do token JWT após 1 hora                          | Média      | RN01.05                   |
-| CT-RN01-06       | Validação de formato de e-mail                              | Média      | RN02.06                   |
-| CT-RN01-07       | Logout e invalidação do token                               | Média      | RN01                      |
+| CT-RN01-01       | Cadastro bem-sucedido com todos os dados válidos            | Alta       | RN01.01, RN01.05          |
+| CT-RN01-02       | Validação de campos obrigatórios vazios                     | Alta       | RN01.02                   |
+| CT-RN01-03       | Senha e Confirmação de senha diferentes                     | Alta       | RN01.03                   |
+| CT-RN01-04       | Bloquear cadastro com e-mail já existente                   | Alta       | RN01.08                   |
+| CT-RN01-05       | Criação de conta com saldo inicial                          | Média      | RN01.04                   |
+| CT-RN01-06       | Validação de formato de e-mail inválido                     | Média      | RN01.06                   |
+| CT-RN01-07       | Validação de força da senha (mínimo 6 caracteres)           | Média      | RN01.07                   |
+
+---
+
+## 4.2 Autenticação e Login (RN02)
+
+### Tabela de Rastreabilidade - RN02
+
+| ID Caso          | Título                                                      | Prioridade | RN Rastreada              |
+|------------------|-------------------------------------------------------------|------------|---------------------------|
+| CT-RN02-01       | Login bem-sucedido com credenciais válidas                  | Alta       | RN02.01, RN02.04          |
+| CT-RN02-02       | Login com campos vazios                                     | Alta       | RN02.02                   |
+| CT-RN02-03       | Login com credenciais inválidas                             | Alta       | RN02.03                   |
+| CT-RN02-04       | Bloqueio após 3 tentativas falhas                           | Alta       | RN02.06                   |
+| CT-RN02-05       | Expiração do token JWT após 1 hora                          | Média      | RN02.05                   |
+| CT-RN02-06       | Validação de formato de e-mail                              | Média      | RN02.07                   |
+| CT-RN02-07       | Logout e invalidação do token                               | Média      | RN02                      |
 
 ### Casos Detalhados
 
-**ID:** CT-RN01-01  
+**ID:** CT-RN02-01  
 **Título:** Validar login bem-sucedido com credenciais válidas  
 **Prioridade:** Alta  
-**Rastreabilidade:** RN01.01, RN01.04  
+**Rastreabilidade:** RN02.01, RN02.04  
 
-**Pré-Condições:**  
-- Conta de usuário cadastrada e ativa
+**Pré-Condições:** - Conta de usuário cadastrada e ativa
 
 **Passos**
 
@@ -65,10 +78,10 @@ Todos os casos seguem o template oficial da ISO 29119-3, com rastreabilidade cla
 
 ---
 
-**ID:** CT-RN01-02  
+**ID:** CT-RN02-02  
 **Título:** Validar tentativa de login com campos vazios  
 **Prioridade:** Alta  
-**Rastreabilidade:** RN01.02  
+**Rastreabilidade:** RN02.02  
 
 **Passos**
 
@@ -82,38 +95,34 @@ Todos os casos seguem o template oficial da ISO 29119-3, com rastreabilidade cla
 
 ---
 
-**ID:** CT-RN01-03  
+**ID:** CT-RN02-03  
 **Título:** Validar login com credenciais inválidas  
 **Prioridade:** Alta  
-**Rastreabilidade:** RN01.03  
+**Rastreabilidade:** RN02.03  
 
 **Resultado Esperado:** Mensagem amigável de erro (“E-mail ou senha inválidos”) sem revelar se o e-mail existe.
 
 ---
 
-**ID:** CT-RN01-04  
+**ID:** CT-RN02-04  
 **Título:** Validar bloqueio temporário após 3 tentativas falhas  
 **Prioridade:** Alta  
-**Rastreabilidade:** RN01.06  
+**Rastreabilidade:** RN02.06  
 
 **Resultado Esperado:** Na 4ª tentativa: “Muitas tentativas falhas. Tente novamente em 5 minutos.”
 
 ---
 
-**ID:** CT-RN01-05  
+**ID:** CT-RN02-05  
 **Título:** Validar expiração do token JWT após 1 hora  
 **Prioridade:** Média  
-**Rastreabilidade:** RN01.05  
+**Rastreabilidade:** RN02.05  
 
 **Resultado Esperado:** Requisições com token expirado retornam HTTP 401 Unauthorized.
 
 ---
 
-*(Os demais casos de RN01 — CT-RN01-06 e CT-RN01-07 — seguem o mesmo padrão. Se precisar da versão completa deles agora, avise.)*
-
----
-
-## 4.2 Transferências (RN03)
+## 4.3 Transferências (RN03)
 
 ### Tabela de Rastreabilidade - RN03
 
@@ -130,11 +139,9 @@ Todos os casos seguem o template oficial da ISO 29119-3, com rastreabilidade cla
 | CT-RN03-09       | Transferência com saldo insuficiente                        | Alta       | RN03.06                   |
 | CT-RN03-10       | Validações de campos obrigatórios                           | Média      | RN03.02, RN03.03          |
 
-*(Vou te enviar os casos detalhados completos de RN03 no próximo passo se você preferir não deixar a página muito longa de uma vez.)*
-
 ---
 
-## 4.3 Depósitos (RN04)
+## 4.4 Depósitos (RN04)
 
 ### Tabela de Rastreabilidade - RN04
 
@@ -147,32 +154,3 @@ Todos os casos seguem o template oficial da ISO 29119-3, com rastreabilidade cla
 | CT-RN04-05       | Validações de campos obrigatórios                           | Média      | RN04.02, RN04.03          |
 | CT-RN04-06       | Rollback em caso de falha                                   | Alta       | RN04.07                   |
 | CT-RN04-07       | Atualização imediata do saldo                               | Média      | RN04.05, RN06.01          |
-
-*(Casos detalhados completos de RN04 também podem ser enviados em seguida.)*
-
----
-
-**Próximos passos após colar esta página:**
-
-1. Confirmar que colou a página **4. Casos de Teste**.
-2. Eu te envio a **versão completa expandida** com **todos os passos detalhados** de RN01, RN03 e RN04 (para você substituir as seções resumidas).
-3. Depois seguimos para RN02, Testes Exploratórios, etc.
-
----
-
-**Sua vez:**
-
-Copie e cole o conteúdo acima na página **4-Casos-de-Teste**.
-
-Depois me responda com algo como:
-
-**“Pronto, já colei a página 4.”**
-
-Aí eu te envio imediatamente a **versão expandida completa** com todos os casos de teste detalhados (passo a passo em tabelas) para RN01, RN03 e RN04.
-
-Quer que eu envie agora a versão **completa e expandida** de uma vez (pode ficar longa, mas é mais profissional)?
-
-Ou prefere colar esta versão resumida primeiro e depois expandir módulo por módulo?
-
-Me diga como prefere prosseguir!  
-Estou aqui para ajustar conforme sua necessidade. 🚀
