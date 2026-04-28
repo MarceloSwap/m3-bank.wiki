@@ -18,16 +18,16 @@ Ela serve como guia técnico e metodológico para todas as atividades de teste, 
 
 ## 2.1 Abordagem Geral de Teste
 
-- [cite_start]**Abordagem Híbrida**: Combinada entre **baseada em requisitos** (tradicional) e **exploratória** (SBTM)[cite: 1250].
-- [cite_start]**Testes orientados a risco**: Módulo de **Transferências (RN03)** tem prioridade máxima por ser o core business[cite: 1251].
-- [cite_start]**Testes preventivos**: Início precoce na análise de requisitos, regras de negócio e auditoria de contratos (Swagger)[cite: 1252].
-- [cite_start]**Testes reativos**: Sessões exploratórias para descobrir comportamentos inesperados[cite: 1253].
+- **Abordagem Híbrida**: Combinada entre **baseada em requisitos** (tradicional) e **exploratória** (SBTM).
+- **Testes orientados a risco**: Módulo de **Transferências (RN03)** tem prioridade máxima por ser o core business.
+- **Testes preventivos**: Início precoce na análise de requisitos, regras de negócio e auditoria de contratos (Swagger).
+- **Testes reativos**: Sessões exploratórias para descobrir comportamentos inesperados.
 
 **Níveis de Teste:**
-1. [cite_start]**Testes de Integração / API** (foco principal) [cite: 1255]
-2. [cite_start]**Testes E2E** (interface completa) [cite: 1256]
+1. **Testes de Integração / API** (foco principal)
+2. **Testes E2E** (interface completa)
 3. **Auditoria de Resiliência (Heurística VADER)**
-4. [cite_start]Testes Exploratórios [cite: 1257]
+4. Testes Exploratórios
 
 ### 2.1.1 Auditoria de API (Heurística VADER)
 Além dos testes funcionais, a camada de API é submetida a uma rigorosa auditoria de resiliência utilizando a Heurística VADER para validar Requisitos Não-Funcionais e estabilidade:
@@ -60,28 +60,28 @@ Além dos testes funcionais, a camada de API é submetida a uma rigorosa auditor
 
 | Camada              | Ferramenta               | Propósito                               |
 |---------------------|--------------------------|-----------------------------------------|
-| Automação E2E       | **Cypress** | [cite_start]Testes de interface e fluxos completos [cite: 1262] |
-| Testes de API       | **Supertest** | [cite_start]Requisições HTTP e validações [cite: 1262] |
-| Framework de Teste  | **Mocha** | [cite_start]Estrutura dos testes [cite: 1262] |
-| Asserções           | **Chai** | [cite_start]Validações claras e legíveis [cite: 1262] |
-| Relatórios          | **Mochawesome** | [cite_start]Dashboard visual de execução de API [cite: 1262] |
-| Gestão de Testes    | GitHub Wiki + Markdown   | [cite_start]Documentação e rastreabilidade [cite: 1262] |
+| Automação E2E       | **Cypress** | Testes de interface e fluxos completos |
+| Testes de API       | **Supertest** | Requisições HTTP e validações |
+| Framework de Teste  | **Mocha** | Estrutura dos testes |
+| Asserções           | **Chai** | Validações claras e legíveis |
+| Relatórios          | **Mochawesome** | Dashboard visual de execução de API |
+| Gestão de Testes    | GitHub Wiki + Markdown   | Documentação e rastreabilidade |
 | Segurança           | **BCrypt** | Criptografia de senhas no BD |
 | Infra de Teste      | **Dotenv (.env)** | Gestão de credenciais sensíveis e URLs  |
 
 **Ambiente de Execução:**
-- [cite_start]Local (Docker) [cite: 1271]
-- [cite_start]Navegadores: Chrome e Firefox [cite: 1272]
-- [cite_start]Node.js + npm/yarn [cite: 1273]
+- Local (Docker)
+- Navegadores: Chrome e Firefox
+- Node.js + npm/yarn
 
 ---
 
 ## 2.4 Critérios de Risco e Priorização
 
 **Riscos Principais Identificados:**
-- [cite_start]Complexidade do módulo de Transferências (limites, token, horário noturno, rollback) [cite: 1276]
-- [cite_start]Segurança da autenticação (BCrypt, JWT, brute force) [cite: 1277]
-- [cite_start]Atomicidade das transações financeiras [cite: 1278]
+- Complexidade do módulo de Transferências (limites, token, horário noturno, rollback)
+- Segurança da autenticação (BCrypt, JWT, brute force)
+- Atomicidade das transações financeiras
 
 **Matriz de Priorização (Atualizada):**
 
@@ -97,7 +97,7 @@ Além dos testes funcionais, a camada de API é submetida a uma rigorosa auditor
 
 ## 2.5 Cobertura de Testes
 
-- [cite_start]**Cobertura por Requisitos**: Rastreabilidade entre RNs × Casos de Teste × Scripts Automatizados[cite: 1282].
+- **Cobertura por Requisitos**: Rastreabilidade entre RNs × Casos de Teste × Scripts Automatizados.
 - **Criptografia e Segurança**: Garantia de que 100% das senhas em BD utilizam Hash seguro.
 - **Isolamento de Credenciais**: Uso de `.env` para evitar exposição de senhas de banco em logs ou código.
 
@@ -105,9 +105,9 @@ Além dos testes funcionais, a camada de API é submetida a uma rigorosa auditor
 
 ## 2.6 Métricas de Sucesso da Estratégia
 
-- [cite_start]Taxa de detecção de defeitos precoce (Shift-left na análise do Swagger)[cite: 1289].
+- Taxa de detecção de defeitos precoce (Shift-left na análise do Swagger).
 - **100% de Sucesso na suíte de API (Mocha)** antes de iniciar a automação E2E.
-- [cite_start]Tempo médio de execução de regressão de API < 5 segundos[cite: 1291].
+- Tempo médio de execução de regressão de API < 5 segundos.
 
 ---
 
