@@ -19,18 +19,15 @@ O objetivo é fornecer visibilidade clara sobre a qualidade do software e a pron
 
 ---
 
-## 7.1 Dashboard de Métricas Gerais (Atualizado - API Automation)
+## 7.1 Dashboard de Automação (E2E + API)
 
-| Métrica                               | Valor Atual     | Meta           | Status     |
-|--------------------------------------|-----------------|---------------|------------|
-| Total de Testes Automatizados (API)  | 22              | 30+           | Em andamento |
-| Taxa de Aprovação (Pass Rate API)    | 100%            | 100%          | ✅ Concluído |
-| Defeitos Encontrados (Total)         | 10              | -             | -          |
-| Cobertura de Requisitos (RNs API)    | 100%            | 100%          | ✅ Concluído |
-| Sessões Exploratórias Realizadas     | 3               | 8+            | Em andamento |
-| Horas de Teste Gastas (Total)        | 15h30           | -             | -          |
+| Métrica | Valor | Status |
+|---|---|---|
+| Testes Automatizados API (Mocha) | 22 | ✅ 100% Pass |
+| Testes Automatizados E2E (Cypress) | 12 | ✅ 100% Pass |
+| Cobertura de RNs (RN01, RN02, RN03) | 100% | ✅ Coberto |
 
-**Última atualização:** 28/04/2026
+**Última atualização:** 29/04/2026
 
 ---
 
