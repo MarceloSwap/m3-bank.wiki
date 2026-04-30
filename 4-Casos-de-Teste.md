@@ -14,12 +14,12 @@ Todos os casos seguem o template oficial da ISO 29119-3, com rastreabilidade cla
 
 ### Tabela de Rastreabilidade Geral (Resumo)
 
-| Módulo                  | RNs Cobertas          | Quantidade de Casos | Prioridade Principal | Status          |
-|-------------------------|-----------------------|---------------------|----------------------|-----------------|
-| Cadastro de Contas      | RN01                  | 7                   | Alta                 | Em andamento    |
-| Autenticação e Login    | RN02                  | 7                   | Alta                 | Concluído       |
-| Transferências          | RN03                  | 10                  | Alta                 | Concluído       |
-| Depósitos               | RN04                  | 7                   | Média/Alta           | Concluído       |
+| Módulo | RNs | Casos | Prioridade | Status |
+|---|---|---|---|---|
+| Cadastro de Contas | RN01 | 7 | Alta | ✅ Automatizado |
+| Autenticação e Login | RN02 | 7 | Alta | ✅ Automatizado |
+| Transferências | RN03 | 10 | Alta | ✅ Automatizado |
+| Depósitos | RN04 | 7 | Média | Planejado |
 | Pagamentos (Pix)        | RN05                  | Em breve            | Média                | Planejado       |
 
 **Próximos módulos:** RN05, RN06 e RN07.
@@ -139,6 +139,25 @@ Todos os casos seguem o template oficial da ISO 29119-3, com rastreabilidade cla
 | CT-RN03-09       | Transferência com saldo insuficiente                        | Alta       | RN03.06                   |
 | CT-RN03-10       | Validações de campos obrigatórios                           | Média      | RN03.02, RN03.03          |
 
+### Casos Detalhados 
+
+**ID:** CT-RN03-01  
+**Título:** Validar transferência manual com sucesso  
+**Rastreabilidade:** RN03.01, RN03.04, RN03.07  
+**Passos:**
+1. Logar com conta pagadora (saldo > 150).
+2. Acessar `/transferencia`.
+3. Informar conta/dígito de destino válido e Valor R$ 150,00.
+4. Clicar em "Transferir agora".
+**Resultado Esperado:** Exibição do Modal com classe `Modal__Dialog`, mensagem de sucesso e redirecionamento para Home após fechar.[cite: 6, 7]
+
+**ID:** CT-RN03-02  
+**Título:** Validar Seleção Automática (Auto-fill)  
+**Rastreabilidade:** RN03.11  
+**Passos:**
+1. Clicar em "Mostrar contas disponíveis".
+2. Selecionar um favorecido da lista.
+**Resultado Esperado:** Campos "Número da conta" e "Dígito" preenchidos automaticamente.[cite: 7]
 ---
 
 ## 4.4 Depósitos (RN04)
