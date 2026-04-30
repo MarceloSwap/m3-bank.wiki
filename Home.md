@@ -16,14 +16,15 @@ O objetivo é demonstrar na prática o ciclo completo de **Testes de Software (S
 
 ### Índice da Documentação
 
-1. **[1. Regras‐de‐Negocio](1‐Regras‐de‐Negocio)** — Fonte da Verdade (RNs detalhadas)
-2. **[2. Estratégia de Teste](2-Estrategia-de-Teste)** — Stack técnica, tipos de teste e abordagem
-3. **[3. Plano de Teste](3-Plano-de-Teste)** — Escopo, cronograma, riscos e critérios de aceite
-4. **[4. Casos de Teste](4-Casos-de-Teste)** — Especificação detalhada baseada em ISO 29119-3
-5. **[5. Testes Exploratórios (Test Charters)](5-Testes-Exploratorios)** — Sessões baseadas em SBTM (John Bach)
-6. **[6. Reporte de Defeitos](6-Reporte-de-Defeitos)** — Registro completo de bugs encontrados
-7. **[7. Relatórios de Execução](7-Relatorios-de-Execucao)** — Resultados e métricas
-8. **[8. Automação de Testes](8-Automacao-de-Testes)** — Scripts Cypress e API tests (em breve)
+# Bem-vindo ao Wiki do M3 Bank 🏦
+
+1. **[1. Regras de Negócio](1-Regras-de-Negocio)** - Fonte da Verdade.
+2. **[2. Estratégia de Teste](2-Estrategia-de-Teste)** - Stack técnica (Cypress/Mocha) e Heurística VADER.
+3. **[3. Plano de Teste](3-Plano-de-Teste)** - Cronograma e Riscos.
+4. **[4. Casos de Teste](4-Casos-de-Teste)** - Especificações ISO 29119-3.
+5. **[5. Testes Exploratórios](5-Testes-Exploratorios)** - Charters de UI e SBTM.
+6. **[6. Reporte de Defeitos](6-Reporte-de-Defeitos)** - Bugs encontrados (DEF-001 a DEF-006).
+7. **[7. Relatórios de Execução](7-Relatorios-de-Execucao)** - Métricas de pass/fail.
 
 **Status do Projeto:** Em andamento  
 **Última atualização:** 27 de abril de 2026  
