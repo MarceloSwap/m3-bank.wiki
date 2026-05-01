@@ -23,7 +23,7 @@ Cada sessão entrega:
 
 > Explore **a funcionalidade de Transferências**  
 > Com **contas de teste com diferentes saldos, horários diurno/noturno e tokens de autorização**  
-> Para descobrir **problemas relacionados a limites, token de segurança, anti-fraude e rollback**
+> Para descobrir **problemas relacionados a ui, limites, token de segurança, anti-fraude e rollback**
 
 **Notas:**
 - (I) Lista de contas ativas carrega corretamente e exclui a conta do usuário logado.
@@ -31,14 +31,18 @@ Cada sessão entrega:
 - (I) Campo de token de autorização só aparece quando o valor ultrapassa R$ 5.000,00.
 - (R) Comportamento do token não é consistente em todas as tentativas acima de R$ 5.000,00.
 - (R) Limite noturno (20h–05h59) não foi testado com controle de horário do sistema.
+- (I) Não tem no sistema algo que deixa uma conta inativa conforme a RN03.01.
 
 **Defeitos encontrados:**
 - DEF-001 — Token de autorização não é solicitado consistentemente para valores > R$ 5.000,00
 - DEF-002 — Mensagem de erro do limite noturno não segue o padrão das demais mensagens
+- DEF-003 — Não é possível verificar se uma conta está inativa pelo frontend RN03.01.
+
 
 **Perguntas:**
 - Qual o comportamento exato para transferência de exatamente R$ 5.000,00?
 - O sistema deve permitir transferência para conta inativa com mensagem específica?
+- O que faz uma conta ficar inativa?
 
 ---
 
