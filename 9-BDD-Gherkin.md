@@ -1,7 +1,7 @@
-# 9. BDD — Especificações Gherkin
+﻿# 9. BDD — Especificações Gherkin
 
-**M3 Bank** | **Versão:** 1.0  
-**Testador:** Marcelo Ferreira | **Mentoria:** Turma 2 – Júlio de Lima  
+**M3 Bank** | **Versão:** 1.1
+**Testador:** Marcelo Ferreira | **Mentoria:** Turma 2 – Júlio de Lima
 **Baseado em:** Behavior-Driven Development (Dan North) + Gherkin
 
 ---
@@ -27,6 +27,7 @@ Os arquivos `.feature` estão em `packages/tests/api/tests/bdd/` e servem como:
 | `@usabilidade` | Comportamento da interface |
 | `@api` | Coberto por Supertest |
 | `@e2e` | Coberto por Cypress |
+| `@falha-conhecida` | Cenário automatizado com defeito aberto |
 
 ---
 
@@ -149,7 +150,7 @@ Funcionalidade: RN03 - Transferências
       | 9.99  | Valor mínimo para transferência     |
       | 10.00 | Transferência realizada com sucesso |
 
-  @seguranca @api @e2e
+  @seguranca @api @e2e @falha-conhecida
   Cenário: Transferência acima de R$ 5.000,00 exige token de autorização
     Quando informo o valor de R$ 5.000,01
     E clico em "Transferir agora"
@@ -162,7 +163,7 @@ Funcionalidade: RN03 - Transferências
     E clico em "Transferir agora"
     Então vejo a mensagem "Não é possível transferir para a própria conta"
 
-  @limite @api @e2e
+  @limite @api @e2e @falha-conhecida
   Cenário: Limite noturno bloqueia transferência acima de R$ 1.000,00 entre 20h e 05h59
     Dado que o horário atual é 22h00
     Quando informo o valor de R$ 1.000,01
@@ -240,6 +241,8 @@ Funcionalidade: RN07 - Perfil do Usuário
 | RN06-extrato.feature | 5 | ✅ | ✅ |
 | RN07-perfil.feature | 5 | ✅ | ✅ |
 
+**Auditoria:** as features cobrem os critérios de aceite de RN01 a RN07. Os cenários de RN03.05 e RN03.10 estão especificados e automatizados, porém marcados como falha conhecida até correção dos defeitos DEF-004 e DEF-005.
+
 ---
 
 ## Próximo Passo — Integração com Cucumber.js
@@ -256,5 +259,5 @@ Os step definitions ficariam em `packages/tests/api/tests/bdd/steps/` ou `packag
 
 ---
 
-**Elaborado por:** Marcelo Ferreira  
+**Elaborado por:** Marcelo Ferreira
 **Última atualização:** Maio de 2026

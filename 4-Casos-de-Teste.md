@@ -1,189 +1,192 @@
-# 4. Casos de Teste
+﻿# 4. Casos de Teste
 
-**M3 Bank** | **ISO/IEC/IEEE 29119-3** | **Versão:** 2.0  
+**M3 Bank** | **ISO/IEC/IEEE 29119-3** | **Versão:** 3.1
 **Testador:** Marcelo Ferreira | **Mentoria:** Turma 2 – Júlio de Lima
+**Última atualização:** 02/05/2026
+
+---
+
+## Padrão de Nomenclatura
+
+Todos os casos automatizados devem seguir o padrão:
+
+`[TC-ID] [Funcionalidade] - [Cenário]`
+
+Exemplos:
+- `[TC-RN03-API-07] Transferências - bloqueia valor acima de R$ 5.000 com token inválido`
+- `[TC-RN03-E2E-005] Transferências - bloqueia valor acima do limite noturno`
+
+> Observação técnica: alguns scripts ainda usam o prefixo `CT-` no nome do teste. Para rastreabilidade da wiki, esses casos foram normalizados como `TC-`. Recomenda-se renomear os títulos dos testes em uma próxima rodada, sem criar novos testes, apenas padronizando a descrição.
 
 ---
 
 ## Tabela de Rastreabilidade Geral
 
-| Módulo | RNs | Testes API | Testes E2E | Prioridade | Status |
-|--------|-----|-----------|-----------|------------|--------|
-| Cadastro de Contas | RN01 | 2 | 4 | Alta | ✅ Automatizado |
-| Autenticação e Login | RN02 | 2 | 4 | Alta | ✅ Automatizado |
-| Transferências | RN03 | 6 | 6 | Crítica | ✅ Automatizado |
-| Depósitos | RN04 | 4 | 3 | Média | ✅ Automatizado |
-| Pagamentos (Pix) | RN05 | 1 | 2 | Média | ✅ Automatizado |
-| Extrato e Saldo | RN06 | 1 | 2 | Média | ✅ Automatizado |
-| Perfil do Usuário | RN07 | 4 | 3 | Média | ✅ Automatizado |
-| Auditoria VADER | AUDIT01 | 12 | — | Crítica | ✅ Automatizado |
-
-**Total:** 32 testes API + 24 testes E2E = **56 testes automatizados**
+| Módulo | RNs | Testes API | Testes E2E | Total automatizado | Status |
+|--------|-----|-----------:|-----------:|-------------------:|--------|
+| Cadastro de Contas | RN01 | 9 | 4 | 13 | Automatizado |
+| Autenticação e Login | RN02 | 11 | 4 | 15 | Automatizado |
+| Transferências | RN03 | 9 | 6 | 15 | Automatizado com falha conhecida |
+| Depósitos | RN04 | 7 | 3 | 10 | Automatizado |
+| Pagamentos Pix | RN05 | 5 | 2 | 7 | Automatizado |
+| Extrato e Saldo | RN06 | 8 | 2 | 10 | Automatizado |
+| Perfil do Usuário | RN07 | 9 | 3 | 12 | Automatizado |
+| Auditoria VADER | AUDIT01 | 12 | — | 12 | Automatizado |
+| **Total** | **RN01–RN07 + AUDIT01** | **70** | **24** | **94** | **92 pass / 2 fail** |
 
 ---
 
 ## 4.1 Cadastro de Contas (RN01)
 
-### Rastreabilidade
-
-| ID | Título | Prioridade | RN | Camada | Status |
-|----|--------|------------|-----|--------|--------|
-| CT-RN01-API-01 | Cadastro com sucesso e saldo inicial R$ 1.000 | Alta | RN01.01, RN01.04 | API | ✅ |
-| CT-RN01-API-02 | Bloquear e-mail duplicado (400) | Alta | RN01.03 | API | ✅ |
-| CT-RN01-E2E-01 | Criar conta com sucesso via UI | Alta | RN01.01, RN01.05 | E2E | ✅ |
-| CT-RN01-E2E-02 | Bloquear senhas divergentes | Alta | RN01.03 | E2E | ✅ |
-| CT-RN01-E2E-03 | Validar senha curta — Análise de Valor Limite (< 6 chars) | Média | RN01.07 | E2E | ✅ |
-| CT-RN01-E2E-04 | Exigir campos obrigatórios (Nome, E-mail, CPF, Senha) | Alta | RN01.01, RN01.02 | E2E | ✅ |
-
-### Casos Detalhados
-
-**CT-RN01-E2E-03 — Análise de Valor Limite (Senha)**
-
-| Valor Testado | Esperado | Técnica |
-|---------------|----------|---------|
-| 5 caracteres (limite inferior inválido) | Mensagem: "Senha deve conter no mínimo 6 caracteres" | AVL |
-| 6 caracteres (limite inferior válido) | Cadastro prossegue | AVL |
+| TC-ID | Funcionalidade - Cenário | Camada | RN | Status |
+|-------|---------------------------|--------|----|--------|
+| TC-RN01-API-01 | Cadastro - cria conta com sucesso e saldo inicial de R$ 1.000,00 | API | RN01.02, RN01.06 | Automatizado |
+| TC-RN01-API-02 | Cadastro - bloqueia nome vazio | API | RN01.01 | Automatizado |
+| TC-RN01-API-03 | Cadastro - bloqueia e-mail vazio | API | RN01.01 | Automatizado |
+| TC-RN01-API-04 | Cadastro - bloqueia senha vazia | API | RN01.01 | Automatizado |
+| TC-RN01-API-05 | Cadastro - bloqueia CPF vazio | API | RN01.01 | Automatizado |
+| TC-RN01-API-06 | Cadastro - bloqueia formato de e-mail inválido | API | RN01.02 | Automatizado |
+| TC-RN01-API-07 | Cadastro - bloqueia senha com menos de 6 caracteres | API | RN01.04 | Automatizado |
+| TC-RN01-API-08 | Cadastro - bloqueia senha e confirmação divergentes | API | RN01.05 | Automatizado |
+| TC-RN01-API-09 | Cadastro - bloqueia e-mail já existente | API | RN01.03 | Automatizado |
+| TC-RN01-E2E-001 | Cadastro - cria conta com sucesso via UI | E2E | RN01.02, RN01.06 | Automatizado |
+| TC-RN01-E2E-002 | Cadastro - bloqueia senhas divergentes | E2E | RN01.05 | Automatizado |
+| TC-RN01-E2E-003 | Cadastro - valida senha curta por análise de valor limite | E2E | RN01.04 | Automatizado |
+| TC-RN01-E2E-004 | Cadastro - exige campos obrigatórios | E2E | RN01.01 | Automatizado |
 
 ---
 
 ## 4.2 Autenticação e Login (RN02)
 
-### Rastreabilidade
-
-| ID | Título | Prioridade | RN | Camada | Status |
-|----|--------|------------|-----|--------|--------|
-| CT-RN02-API-01 | Login com sucesso — retorna JWT | Alta | RN02.01, RN02.06 | API | ✅ |
-| CT-RN02-API-02 | Bloquear senha incorreta (401) | Alta | RN02.04 | API | ✅ |
-| CT-RN02-E2E-01 | Autenticar e armazenar JWT no localStorage | Alta | RN02.02, RN02.06 | E2E | ✅ |
-| CT-RN02-E2E-02 | Rejeitar e-mail não cadastrado | Alta | RN02.03 | E2E | ✅ |
-| CT-RN02-E2E-03 | Rejeitar senha incorreta | Alta | RN02.04 | E2E | ✅ |
-| CT-RN02-E2E-04 | Exigir campos obrigatórios | Alta | RN02.01, RN02.05 | E2E | ✅ |
+| TC-ID | Funcionalidade - Cenário | Camada | RN | Status |
+|-------|---------------------------|--------|----|--------|
+| TC-RN02-API-01 | Login - autentica com sucesso e retorna JWT | API | RN02.02, RN02.06 | Automatizado |
+| TC-RN02-API-02 | Login - bloqueia e-mail e senha ausentes | API | RN02.01 | Automatizado |
+| TC-RN02-API-03 | Login - bloqueia apenas e-mail preenchido | API | RN02.01 | Automatizado |
+| TC-RN02-API-04 | Login - bloqueia apenas senha preenchida | API | RN02.01 | Automatizado |
+| TC-RN02-API-05 | Login - rejeita e-mail não cadastrado | API | RN02.03 | Automatizado |
+| TC-RN02-API-06 | Login - rejeita senha incorreta | API | RN02.04 | Automatizado |
+| TC-RN02-API-07 | Autorização - bloqueia GET /accounts/me sem token | API | RN02.07 | Automatizado |
+| TC-RN02-API-07b | Autorização - bloqueia GET /accounts/statement sem token | API | RN02.07 | Automatizado |
+| TC-RN02-API-07c | Autorização - bloqueia POST /transfers sem token | API | RN02.07 | Automatizado |
+| TC-RN02-API-07d | Autorização - bloqueia POST /deposits sem token | API | RN02.07 | Automatizado |
+| TC-RN02-API-07e | Autorização - bloqueia POST /payments/pix/simulate sem token | API | RN02.07 | Automatizado |
+| TC-RN02-E2E-001 | Login - autentica e armazena JWT no localStorage | E2E | RN02.02, RN02.06 | Automatizado |
+| TC-RN02-E2E-002 | Login - rejeita e-mail não cadastrado | E2E | RN02.03 | Automatizado |
+| TC-RN02-E2E-003 | Login - rejeita senha incorreta | E2E | RN02.04 | Automatizado |
+| TC-RN02-E2E-004 | Login - exige campos obrigatórios | E2E | RN02.01, RN02.05 | Automatizado |
 
 ---
 
 ## 4.3 Transferências (RN03)
 
-### Rastreabilidade
+| TC-ID | Funcionalidade - Cenário | Camada | RN | Status |
+|-------|---------------------------|--------|----|--------|
+| TC-RN03-API-01 | Transferências - realiza transferência com sucesso | API | RN03.01, RN03.07 | Automatizado |
+| TC-RN03-API-02 | Transferências - bloqueia valor abaixo de R$ 10,00 | API | RN03.04 | Automatizado |
+| TC-RN03-API-03 | Transferências - bloqueia saldo insuficiente | API | RN03.06 | Automatizado |
+| TC-RN03-API-04 | Transferências - bloqueia conta inexistente | API | RN03.01 | Automatizado |
+| TC-RN03-API-05 | Transferências - bloqueia transferência para a própria conta | API | RN03.09 | Automatizado |
+| TC-RN03-API-06 | Transferências - exige token para valor acima de R$ 5.000,00 | API | RN03.05 | Automatizado |
+| TC-RN03-API-07 | Transferências - bloqueia valor acima de R$ 5.000 com token inválido | API | RN03.05 | Automatizado com falha: esperado 401, retornou 400 |
+| TC-RN03-API-08 | Transferências - bloqueia limite noturno acima de R$ 1.000,00 | API | RN03.10 | Automatizado |
+| TC-RN03-API-09 | Transferências - valida contrato de erro em cenário negativo | API | RN03.05, RN03.10 | Automatizado |
+| TC-RN03-E2E-001 | Transferências - realiza transferência manual com sucesso | E2E | RN03.01, RN03.07 | Automatizado |
+| TC-RN03-E2E-002 | Transferências - aplica AVL para R$ 9,99 e R$ 10,00 | E2E | RN03.04 | Automatizado |
+| TC-RN03-E2E-003 | Transferências - seleciona conta na lista e preenche destino | E2E | RN03.11, RN03.12 | Automatizado |
+| TC-RN03-E2E-004 | Transferências - exige token para valor acima de R$ 5.000,00 | E2E | RN03.05 | Automatizado |
+| TC-RN03-E2E-005 | Transferências - bloqueia valor acima do limite noturno | E2E | RN03.10 | Automatizado com falha: seletor/elemento não encontrado no headless |
+| TC-RN03-E2E-006 | Transferências - bloqueia transferência para a própria conta | E2E | RN03.09 | Automatizado |
 
-| ID | Título | Prioridade | RN | Camada | Status |
-|----|--------|------------|-----|--------|--------|
-| CT-RN03-API-01 | Transferência com sucesso (201) | Alta | RN03.01, RN03.07 | API | ✅ |
-| CT-RN03-API-02 | Valor abaixo de R$ 10,00 → 400 — AVL limite inferior | Alta | RN03.04 | API | ✅ |
-| CT-RN03-API-03 | Saldo insuficiente → 400 | Alta | RN03.06 | API | ✅ |
-| CT-RN03-API-04 | Conta inexistente → 400/404 | Média | RN03.01 | API | ✅ |
-| CT-RN03-API-05 | Própria conta → 400 (anti-fraude) | Alta | RN03.09 | API | ✅ |
-| CT-RN03-API-06 | Valor > R$ 5.000 sem token → 400 | Alta | RN03.05 | API | ✅ |
-| CT-RN03-E2E-01 | Transferência manual com sucesso — modal de confirmação | Alta | RN03.01, RN03.07 | E2E | ✅ |
-| CT-RN03-E2E-02 | Análise de Valor Limite — R$ 9,99 (inválido) e R$ 10,00 (válido) | Alta | RN03.04 | E2E | ✅ |
-| CT-RN03-E2E-03 | Selecionar conta na lista e preencher destino automaticamente | Média | RN03.11, RN03.12 | E2E | ✅ |
-| CT-RN03-E2E-04 | Exigir token de autorização para valor > R$ 5.000,00 | Alta | RN03.05 | E2E | ✅ |
-| CT-RN03-E2E-05 | Limite noturno — R$ 1.000,01 às 22h00 com cy.clock() | Alta | RN03.10 | E2E | ✅ |
-| CT-RN03-E2E-06 | Anti-fraude — transferência para a própria conta | Alta | RN03.09 | E2E | ✅ |
-
-### Casos Detalhados
-
-**CT-RN03-E2E-02 — Análise de Valor Limite (Transferência)**
-
-| Valor Testado | Esperado | Técnica |
-|---------------|----------|---------|
-| R$ 9,99 (limite inferior inválido) | Mensagem: "Valor mínimo para transferência" | AVL |
-| R$ 10,00 (limite inferior válido) | Modal de sucesso exibido | AVL |
-
-**CT-RN03-E2E-04 — Token de Autorização Especial**
-
-| Cenário | Esperado | RN |
-|---------|----------|-----|
-| Valor > R$ 5.000,00 sem token | Modal exibe campo de token | RN03.05 |
-| Valor > R$ 5.000,00 com token `123456` | Transferência aprovada | RN03.05 |
+**Cobertura RN03:** 90% operacional. A regra está automatizada em API e E2E, mas há uma falha de contrato na autorização especial (`400` vs `401`) e uma falha de estabilidade no E2E headless do limite noturno.
 
 ---
 
 ## 4.4 Depósitos (RN04)
 
-### Rastreabilidade
-
-| ID | Título | Prioridade | RN | Camada | Status |
-|----|--------|------------|-----|--------|--------|
-| CT-RN04-API-01 | Depósito com sucesso (201) | Alta | RN04.01–RN04.06 | API | ✅ |
-| CT-RN04-API-02 | R$ 9,99 → 400 — AVL limite inferior inválido | Alta | RN04.04 | API | ✅ |
-| CT-RN04-API-03 | R$ 10.000,01 → 400 — AVL limite superior inválido | Alta | RN04.04 | API | ✅ |
-| CT-RN04-API-04 | Conta inexistente → 400/404 | Alta | RN04.01 | API | ✅ |
-| CT-RN04-E2E-01 | Depósito com sucesso — modal de confirmação | Alta | RN04.01, RN04.06 | E2E | ✅ |
-| CT-RN04-E2E-02 | Análise de Valor Limite — R$ 9,99, R$ 10,00 e R$ 10.000,01 | Alta | RN04.04 | E2E | ✅ |
-| CT-RN04-E2E-03 | Selecionar conta na lista e preencher destino automaticamente | Média | RN04.08 | E2E | ✅ |
-
-### Casos Detalhados
-
-**CT-RN04-E2E-02 — Análise de Valor Limite (Depósito)**
-
-| Valor Testado | Esperado | Técnica |
-|---------------|----------|---------|
-| R$ 9,99 (abaixo do mínimo) | Mensagem: "Valor mínimo para depósito" | AVL |
-| R$ 10.000,01 (acima do máximo) | Mensagem: "Valor máximo para depósito" | AVL |
-| R$ 10,00 (limite inferior válido) | Modal de sucesso | AVL |
+| TC-ID | Funcionalidade - Cenário | Camada | RN | Status |
+|-------|---------------------------|--------|----|--------|
+| TC-RN04-API-01 | Depósitos - realiza depósito com sucesso | API | RN04.01, RN04.05, RN04.06 | Automatizado |
+| TC-RN04-API-02 | Depósitos - bloqueia valor abaixo de R$ 10,00 | API | RN04.04 | Automatizado |
+| TC-RN04-API-03 | Depósitos - bloqueia valor acima de R$ 10.000,00 | API | RN04.04 | Automatizado |
+| TC-RN04-API-04 | Depósitos - bloqueia conta inexistente | API | RN04.01 | Automatizado |
+| TC-RN04-API-05 | Depósitos - exige token JWT | API | RN04.01 | Automatizado |
+| TC-RN04-API-06 | Depósitos - valida campos obrigatórios | API | RN04.02, RN04.03 | Automatizado |
+| TC-RN04-API-07 | Depósitos - valida schema de erro | API | RN04.04 | Automatizado |
+| TC-RN04-E2E-001 | Depósitos - realiza depósito com sucesso via UI | E2E | RN04.01, RN04.06 | Automatizado |
+| TC-RN04-E2E-002 | Depósitos - aplica AVL em valores mínimo e máximo | E2E | RN04.04 | Automatizado |
+| TC-RN04-E2E-003 | Depósitos - seleciona conta na lista e preenche destino | E2E | RN04.08 | Automatizado |
 
 ---
 
-## 4.5 Pagamentos — Pix Simulado (RN05)
+## 4.5 Pagamentos Pix Simulado (RN05)
 
-### Rastreabilidade
-
-| ID | Título | Prioridade | RN | Camada | Status |
-|----|--------|------------|-----|--------|--------|
-| CT-RN05-API-01 | Simular pagamento PIX com sucesso (201) | Média | RN05.02, RN05.03 | API | ✅ |
-| CT-RN05-E2E-01 | Exibir QR Code estático e simular pagamento | Média | RN05.01, RN05.02 | E2E | ✅ |
-| CT-RN05-E2E-02 | Registrar saída no extrato após PIX | Média | RN05.03, RN06.04 | E2E | ✅ |
+| TC-ID | Funcionalidade - Cenário | Camada | RN | Status |
+|-------|---------------------------|--------|----|--------|
+| TC-RN05-API-01 | Pix - simula pagamento com sucesso | API | RN05.02, RN05.03 | Automatizado |
+| TC-RN05-API-02 | Pix - bloqueia requisição sem token | API | RN05.03 | Automatizado |
+| TC-RN05-API-03 | Pix - bloqueia valor inválido | API | RN05.03 | Automatizado |
+| TC-RN05-API-04 | Pix - bloqueia saldo insuficiente | API | RN05.03 | Automatizado |
+| TC-RN05-API-05 | Pix - valida schema de resposta | API | RN05.03 | Automatizado |
+| TC-RN05-E2E-001 | Pix - exibe QR Code estático e simula pagamento | E2E | RN05.01, RN05.02 | Automatizado |
+| TC-RN05-E2E-002 | Pix - registra saída no extrato após simulação | E2E | RN05.03, RN06.04 | Automatizado |
 
 ---
 
 ## 4.6 Extrato e Saldo (RN06)
 
-### Rastreabilidade
-
-| ID | Título | Prioridade | RN | Camada | Status |
-|----|--------|------------|-----|--------|--------|
-| CT-RN06-API-01 | Retornar extrato paginado com saldo e lançamentos | Média | RN06.01, RN06.02 | API | ✅ |
-| CT-RN06-E2E-01 | Exibir saldo, paginação e filtros de período (7/15/30 dias) | Média | RN06.01, RN06.06 | E2E | ✅ |
-| CT-RN06-E2E-02 | Exibir movimentações recentes com descrição na Home | Média | RN06.07 | E2E | ✅ |
+| TC-ID | Funcionalidade - Cenário | Camada | RN | Status |
+|-------|---------------------------|--------|----|--------|
+| TC-RN06-API-01 | Extrato - retorna saldo e lançamentos paginados | API | RN06.01, RN06.02 | Automatizado |
+| TC-RN06-API-02 | Extrato - aplica paginação | API | RN06.02 | Automatizado |
+| TC-RN06-API-03 | Extrato - aplica filtros de período | API | RN06.06 | Automatizado |
+| TC-RN06-API-04 | Extrato - normaliza período inválido | API | RN06.06 | Automatizado |
+| TC-RN06-API-05 | Extrato - retorna schema obrigatório dos lançamentos | API | RN06.03, RN06.05 | Automatizado |
+| TC-RN06-API-06 | Extrato - bloqueia acesso ao extrato sem token | API | RN06.02 | Automatizado |
+| TC-RN06-API-07 | Extrato - bloqueia acesso à conta autenticada sem token | API | RN06.01 | Automatizado |
+| TC-RN06-API-08 | Extrato - retorna dados completos da conta autenticada | API | RN06.01 | Automatizado |
+| TC-RN06-E2E-001 | Extrato - exibe saldo, paginação e filtros rápidos | E2E | RN06.01, RN06.06 | Automatizado |
+| TC-RN06-E2E-002 | Home - exibe movimentações recentes com descrição | E2E | RN06.07 | Automatizado |
 
 ---
 
 ## 4.7 Perfil do Usuário (RN07)
 
-### Rastreabilidade
-
-| ID | Título | Prioridade | RN | Camada | Status |
-|----|--------|------------|-----|--------|--------|
-| CT-RN07-API-01 | Retornar dados da conta autenticada (GET /accounts/me) | Média | RN07 | API | ✅ |
-| CT-RN07-API-02 | Atualizar nome do perfil com sucesso (PUT /auth/profile) | Média | RN07.01, RN07.06 | API | ✅ |
-| CT-RN07-API-03 | Senha atual incorreta → 400 com mensagem exata | Alta | RN07.03, RN07.05 | API | ✅ |
-| CT-RN07-API-04 | Nome com menos de 2 caracteres → 400 | Média | RN07.02 | API | ✅ |
-| CT-RN07-E2E-01 | Atualizar nome e refletir em tempo real na Home | Média | RN07.01, RN07.06 | E2E | ✅ |
-| CT-RN07-E2E-02 | Validar nome mínimo de 2 caracteres | Média | RN07.02 | E2E | ✅ |
-| CT-RN07-E2E-03 | Alterar senha — bloquear confirmação divergente e aceitar válida | Alta | RN07.03, RN07.04 | E2E | ✅ |
-
----
-
-## 4.8 Auditoria de API — Heurística VADER (AUDIT01)
-
-### Rastreabilidade
-
-| ID | Título | Prioridade | Dimensão | Status |
-|----|--------|------------|----------|--------|
-| CT-VADER-V-01 | Bloquear GET em rota POST (/auth/login) → 404/405 | Alta | Verbs | ✅ |
-| CT-VADER-V-02 | Bloquear DELETE em /auth/profile → 404/405 | Alta | Verbs | ✅ |
-| CT-VADER-A-01 | PUT /auth/profile sem token → 401 + ErrorResponse | Crítica | Authorization | ✅ |
-| CT-VADER-A-02 | GET /accounts/me sem token → 401 + ErrorResponse | Crítica | Authorization | ✅ |
-| CT-VADER-A-03 | GET /accounts/statement sem token → 401 + ErrorResponse | Crítica | Authorization | ✅ |
-| CT-VADER-A-04 | POST /transfers sem token → 401 + ErrorResponse | Crítica | Authorization | ✅ |
-| CT-VADER-D-01 | POST /transfers com payload vazio → 400 + message | Alta | Data | ✅ |
-| CT-VADER-D-02 | POST /payments/pix/simulate com amount string → 400 | Alta | Data | ✅ |
-| CT-VADER-E-01 | POST /auth/login com credenciais inválidas → 401 | Alta | Errors | ✅ |
-| CT-VADER-E-02 | PUT /auth/profile com senha atual incorreta → 400 | Alta | Errors | ✅ |
-| CT-VADER-E-03 | Garantia Anti-500 — dados inválidos não geram 500 | Crítica | Errors | ✅ |
-| CT-VADER-R-01 | GET /accounts/me responde em < 200ms | Média | Responsiveness | ✅ |
+| TC-ID | Funcionalidade - Cenário | Camada | RN | Status |
+|-------|---------------------------|--------|----|--------|
+| TC-RN07-API-01 | Perfil - retorna dados da conta autenticada | API | RN07.01 | Automatizado |
+| TC-RN07-API-02 | Perfil - atualiza nome com sucesso | API | RN07.01, RN07.06 | Automatizado |
+| TC-RN07-API-03 | Perfil - altera senha com sucesso | API | RN07.03, RN07.04, RN07.06 | Automatizado |
+| TC-RN07-API-04 | Perfil - bloqueia nome vazio | API | RN07.02 | Automatizado |
+| TC-RN07-API-05 | Perfil - bloqueia nome abaixo do mínimo | API | RN07.02 | Automatizado |
+| TC-RN07-API-06 | Perfil - bloqueia senha atual incorreta | API | RN07.03, RN07.05 | Automatizado |
+| TC-RN07-API-07 | Perfil - bloqueia nova senha abaixo do mínimo | API | RN07.04 | Automatizado |
+| TC-RN07-API-08 | Perfil - bloqueia alteração de senha sem senha atual | API | RN07.03 | Automatizado |
+| TC-RN07-API-09 | Perfil - bloqueia atualização sem token | API | RN07.01 | Automatizado |
+| TC-RN07-E2E-001 | Perfil - atualiza nome e reflete na Home | E2E | RN07.01, RN07.06 | Automatizado |
+| TC-RN07-E2E-002 | Perfil - valida nome mínimo de 2 caracteres | E2E | RN07.02 | Automatizado |
+| TC-RN07-E2E-003 | Perfil - altera senha e bloqueia confirmação divergente | E2E | RN07.03, RN07.04 | Automatizado |
 
 ---
 
-**Elaborado por:** Marcelo Ferreira  
+## 4.8 Auditoria de API - Heurística VADER (AUDIT01)
+
+| TC-ID | Funcionalidade - Cenário | Dimensão | Status |
+|-------|---------------------------|----------|--------|
+| TC-VADER-V-01 | API - bloqueia método HTTP indevido em rota de login | Verbs | Automatizado |
+| TC-VADER-V-02 | API - bloqueia método HTTP indevido em perfil | Verbs | Automatizado |
+| TC-VADER-A-01 | API - bloqueia PUT /auth/profile sem token | Authorization | Automatizado |
+| TC-VADER-A-02 | API - bloqueia GET /accounts/me sem token | Authorization | Automatizado |
+| TC-VADER-A-03 | API - bloqueia GET /accounts/statement sem token | Authorization | Automatizado |
+| TC-VADER-A-04 | API - bloqueia POST /transfers sem token | Authorization | Automatizado |
+| TC-VADER-D-01 | API - rejeita payload vazio em transferências | Data | Automatizado |
+| TC-VADER-D-02 | API - rejeita amount string em Pix | Data | Automatizado |
+| TC-VADER-E-01 | API - retorna 401 para credenciais inválidas | Errors | Automatizado |
+| TC-VADER-E-02 | API - retorna 400 para senha atual incorreta | Errors | Automatizado |
+| TC-VADER-E-03 | API - garante anti-500 em dados inválidos | Errors | Automatizado |
+| TC-VADER-R-01 | API - responde GET /accounts/me abaixo do SLA | Responsiveness | Automatizado |
+
+---
+
+**Elaborado por:** Marcelo Ferreira
 **Baseado em:** ISO/IEC/IEEE 29119-3

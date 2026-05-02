@@ -1,15 +1,15 @@
-# 2. Estratégia de Teste
+﻿# 2. Estratégia de Teste
 
-**M3 Bank** **Estratégia de Teste** **Versão:** 1.1  
-**Data:** 28 de abril de 2026  
-**Testador:** Marcelo Ferreira  
+**M3 Bank** **Estratégia de Teste** **Versão:** 1.1
+**Data:** 28 de abril de 2026
+**Testador:** Marcelo Ferreira
 **Mentoria:** Turma 2 – Júlio de Lima
 
 ---
 
 ## Introdução
 
-A Estratégia de Teste define **como** os testes serão realizados no M3 Bank.  
+A Estratégia de Teste define **como** os testes serão realizados no M3 Bank.
 Ela serve como guia técnico e metodológico para todas as atividades de teste, desde o planejamento até a automação.
 
 **Objetivo principal:** Garantir cobertura eficiente, detecção precoce de defeitos e maximizar o valor entregue com os recursos disponíveis.
@@ -21,7 +21,7 @@ Ela serve como guia técnico e metodológico para todas as atividades de teste, 
 - **Abordagem Híbrida**: Combinada entre **baseada em requisitos** (tradicional) e **exploratória** (SBTM).
 - **Testes orientados a risco**: Módulo de **Transferências (RN03)** tem prioridade máxima por ser o core business.
 - **Testes preventivos**: Início precoce na análise de requisitos, regras de negócio e auditoria de contratos (Swagger).
-- **Testes reativos**: Sessões exploratórias para descobrir comportamentos inesperados.
+- **Testes exploratórios**: Sessões exploratórias para descobrir comportamentos inesperados.
 
 **Níveis de Teste:**
 1. **Testes de Integração / API** (foco principal)
@@ -107,7 +107,8 @@ Além dos testes funcionais, a camada de API é submetida a uma rigorosa auditor
 ## 2.6 Métricas de Sucesso da Estratégia
 
 - Taxa de detecção de defeitos precoce (Shift-left na análise do Swagger).
-- **100% de Sucesso na suíte de API (Mocha)** antes de iniciar a automação E2E.
+- **98,5% de sucesso na suíte de API (Mocha)** na execução auditada: 69 pass / 1 fail.
+- **95,8% de sucesso na suíte E2E (Cypress)** na execução auditada: 23 pass / 1 fail.
 - Tempo médio de execução de regressão de API < 5 segundos.
 
 ---
@@ -119,5 +120,5 @@ Além dos testes funcionais, a camada de API é submetida a uma rigorosa auditor
 
 ---
 
-**Última atualização:** 28 de abril de 2026  
+**Última atualização:** 02 de maio de 2026
 **Elaborado por:** Marcelo Ferreira

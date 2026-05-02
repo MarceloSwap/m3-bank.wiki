@@ -1,9 +1,9 @@
-# Bem-vindo ao Wiki do M3 Bank 🏦
+﻿# Bem-vindo ao Wiki do M3 Bank 🏦
 
-**Projeto de Portfólio – Turma 2**  
+**Projeto de Portfólio – Turma 2**
 **Mentoria de Testes de Software – Júlio de Lima**
 
-Este repositório é o **centro de documentação da qualidade** do M3 Bank.  
+Este repositório é o **centro de documentação da qualidade** do M3 Bank.
 O objetivo é demonstrar na prática o ciclo completo de **Testes de Software** em um sistema bancário.
 
 ---
@@ -29,7 +29,7 @@ O objetivo é demonstrar na prática o ciclo completo de **Testes de Software** 
 | 3 | [Plano de Teste](3-Plano-de-Teste) | Cronograma, escopo e riscos | ✅ |
 | 4 | [Casos de Teste](4-Casos-de-Teste) | Especificações ISO 29119-3 — RN01 a RN07 + VADER | ✅ |
 | 5 | [Testes Exploratórios](5‐Testes‐Exploratorios) | Charters SBTM executados | ✅ |
-| 6 | [Reporte de Defeitos](6-Reporte-de-Defeitos) | DEF-001 a DEF-006 | ✅ |
+| 6 | [Reporte de Defeitos](6-Reporte-de-Defeitos) | DEF-001 a DEF-005 | ✅ |
 | 7 | [Relatórios de Execução](7-Relatorios-de-Execucao) | Métricas de pass/fail — API e E2E | ✅ |
 | 8 | [User Stories](8-User-Stories) | US01 a US07 com critérios de aceite | ✅ |
 | 9 | [BDD — Gherkin](9-BDD-Gherkin) | Especificações Dado/Quando/Então por módulo | ✅ |
@@ -40,12 +40,12 @@ O objetivo é demonstrar na prática o ciclo completo de **Testes de Software** 
 
 | Camada | Ferramenta | Testes | Status |
 |--------|-----------|--------|--------|
-| API REST — Happy Path + Negativos (RN01–RN07) | Supertest + Mocha | 19 testes | ✅ 100% Pass |
-| Auditoria VADER (AUDIT01) | Supertest + Mocha | 12 testes | ✅ 100% Pass |
-| E2E Web (RN01–RN07) | Cypress | 24 testes | ✅ 95,83% Pass |
-| **Total** | | **54 testes** | ✅ |
+| API REST — RN01–RN07 + VADER | Supertest + Mocha | 70 testes | 69 pass / 1 fail — 98,5% |
+| E2E Web — RN01–RN07 | Cypress | 24 testes | 23 pass / 1 fail — 95,8% |
+| **Total** | | **94 testes** | **92 pass / 2 fail — 97,9%** |
 
-**Cobertura de RNs:** RN01 · RN02 · RN03 · RN04 · RN05 · RN06 · RN07 ✅  
+**Cobertura de RNs:** RN01 · RN02 · RN03 · RN04 · RN05 · RN06 · RN07
+**Atenção:** RN03 está automatizada, mas parcialmente estabilizada por falha API `400` vs `401` e falha Cypress no limite noturno.
 **Técnicas aplicadas:** Análise de Valor Limite · Particionamento de Equivalência · VADER · SBTM · BDD
 
 ---
@@ -56,13 +56,13 @@ O objetivo é demonstrar na prática o ciclo completo de **Testes de Software** 
 packages/tests/
   api/tests/
     rest/
-      RN01-cadastro.spec.js        → 2 testes
-      RN02-login.spec.js           → 2 testes
-      RN03-transferencia.spec.js   → 6 testes  ← expandido
-      RN04-deposito.spec.js        → 4 testes  ← expandido
-      RN05-pix.spec.js             → 1 teste
-      RN06-extrato.spec.js         → 1 teste
-      RN07-perfil.spec.js          → 4 testes  ← expandido
+      RN01-cadastro.spec.js        → 9 testes
+      RN02-login.spec.js           → 11 testes
+      RN03-transferencia.spec.js   → 9 testes
+      RN04-deposito.spec.js        → 7 testes
+      RN05-pix.spec.js             → 5 testes
+      RN06-extrato.spec.js         → 8 testes
+      RN07-perfil.spec.js          → 9 testes
       VADER-api.spec.js            → 12 testes
     bdd/
       RN01-cadastro.feature
@@ -76,7 +76,7 @@ packages/tests/
   ui/cypress/e2e/
     RN01-cadastro.cy.js            → 4 testes
     RN02-login.cy.js               → 4 testes
-    RN03-transferencia.cy.js       → 6 testes  ← expandido
+    RN03-transferencia.cy.js       → 6 testes
     RN04-deposito.cy.js            → 3 testes
     RN05-pix.cy.js                 → 2 testes
     RN06-extrato.cy.js             → 2 testes
@@ -85,6 +85,23 @@ packages/tests/
 
 ---
 
-**Status do Projeto:** Automação concluída — RN01 a RN07 + VADER + BDD  
-**Última atualização:** Maio de 2026  
+## Comandos Principais
+
+```bash
+npm install
+npm run seed
+npm run dev:api
+npm run dev:web
+npm run test:api
+npm run test:e2e
+npm run cleanup:dry
+npm run cleanup
+```
+
+**Documentação ISO 29119-3:** páginas [3. Plano de Teste](3-Plano-de-Teste), [4. Casos de Teste](4-Casos-de-Teste), [6. Reporte de Defeitos](6-Reporte-de-Defeitos) e [7. Relatórios de Execução](7-Relatorios-de-Execucao).
+
+---
+
+**Status do Projeto:** Automação RN01 a RN07 + VADER + BDD com falhas conhecidas em RN03
+**Última atualização:** 02/05/2026
 **Testador:** Marcelo Ferreira

@@ -1,13 +1,13 @@
-# 8. User Stories
+﻿# 8. User Stories
 
-**M3 Bank** | **Versão:** 1.0  
+**M3 Bank** | **Versão:** 1.1
 **Testador:** Marcelo Ferreira | **Mentoria:** Turma 2 – Júlio de Lima
 
 ---
 
 ## Introdução
 
-As User Stories descrevem as funcionalidades do M3 Bank do ponto de vista do usuário final.  
+As User Stories descrevem as funcionalidades do M3 Bank do ponto de vista do usuário final.
 Cada história segue o formato padrão **"Como… Quero… Para…"** e está rastreada às Regras de Negócio (RNs) e Casos de Teste (CTs).
 
 **Critérios de Aceite** seguem o padrão **Given / When / Then (BDD)** — detalhados na página [9. BDD — Especificações Gherkin](9-BDD-Gherkin).
@@ -16,8 +16,8 @@ Cada história segue o formato padrão **"Como… Quero… Para…"** e está ra
 
 ## US01 — Cadastro de Conta
 
-**Como** um novo usuário,  
-**Quero** criar uma conta no M3 Bank informando nome, e-mail, CPF e senha,  
+**Como** um novo usuário,
+**Quero** criar uma conta no M3 Bank informando nome, e-mail, CPF e senha,
 **Para** ter acesso aos serviços financeiros da plataforma.
 
 | Campo | Detalhe |
@@ -38,8 +38,8 @@ Cada história segue o formato padrão **"Como… Quero… Para…"** e está ra
 
 ## US02 — Login e Acesso ao Dashboard
 
-**Como** um usuário cadastrado,  
-**Quero** fazer login com meu e-mail e senha,  
+**Como** um usuário cadastrado,
+**Quero** fazer login com meu e-mail e senha,
 **Para** acessar minha conta e realizar operações financeiras.
 
 | Campo | Detalhe |
@@ -59,15 +59,15 @@ Cada história segue o formato padrão **"Como… Quero… Para…"** e está ra
 
 ## US03 — Transferência Bancária
 
-**Como** um usuário autenticado,  
-**Quero** transferir valores para outras contas ativas,  
+**Como** um usuário autenticado,
+**Quero** transferir valores para outras contas ativas,
 **Para** movimentar meu dinheiro de forma segura e rastreável.
 
 | Campo | Detalhe |
 |-------|---------|
 | RNs rastreadas | RN03.01 a RN03.12 |
 | Prioridade | Crítica |
-| Status | ✅ Automatizado (API + E2E) |
+| Status | Automatizado (API + E2E) com falha conhecida em RN03.05/RN03.10 |
 
 **Critérios de Aceite:**
 - Valor mínimo: R$ 10,00. Abaixo disso, exibe mensagem de limite mínimo.
@@ -80,12 +80,14 @@ Cada história segue o formato padrão **"Como… Quero… Para…"** e está ra
 - Em caso de falha, a transação é completamente revertida (Rollback).
 - A lista de contas disponíveis exclui automaticamente a conta do usuário logado.
 
+**Observação de auditoria:** RN03 está coberta pela automação, mas permanece com dois pontos em aberto: contrato API `400` vs `401` para token inválido e instabilidade E2E headless no limite noturno.
+
 ---
 
 ## US04 — Depósito Bancário
 
-**Como** um usuário autenticado,  
-**Quero** depositar valores em contas ativas,  
+**Como** um usuário autenticado,
+**Quero** depositar valores em contas ativas,
 **Para** creditar saldo imediatamente em qualquer conta do banco.
 
 | Campo | Detalhe |
@@ -105,8 +107,8 @@ Cada história segue o formato padrão **"Como… Quero… Para…"** e está ra
 
 ## US05 — Pagamento via Pix Simulado
 
-**Como** um usuário autenticado,  
-**Quero** simular um pagamento via Pix,  
+**Como** um usuário autenticado,
+**Quero** simular um pagamento via Pix,
 **Para** testar o fluxo de débito e verificar o registro no extrato.
 
 | Campo | Detalhe |
@@ -125,8 +127,8 @@ Cada história segue o formato padrão **"Como… Quero… Para…"** e está ra
 
 ## US06 — Visualização de Extrato e Saldo
 
-**Como** um usuário autenticado,  
-**Quero** visualizar meu extrato e saldo atualizado,  
+**Como** um usuário autenticado,
+**Quero** visualizar meu extrato e saldo atualizado,
 **Para** acompanhar minha movimentação financeira.
 
 | Campo | Detalhe |
@@ -148,8 +150,8 @@ Cada história segue o formato padrão **"Como… Quero… Para…"** e está ra
 
 ## US07 — Gerenciamento de Perfil
 
-**Como** um usuário autenticado,  
-**Quero** alterar meu nome e senha,  
+**Como** um usuário autenticado,
+**Quero** alterar meu nome e senha,
 **Para** manter meus dados pessoais atualizados e minha conta segura.
 
 | Campo | Detalhe |
@@ -172,15 +174,31 @@ Cada história segue o formato padrão **"Como… Quero… Para…"** e está ra
 
 | US | Módulo | RNs | API | E2E | BDD |
 |----|--------|-----|-----|-----|-----|
-| US01 | Cadastro | RN01.01–07 | ✅ 2 testes | ✅ 4 testes | ✅ Feature |
-| US02 | Login | RN02.01–06 | ✅ 2 testes | ✅ 4 testes | ✅ Feature |
-| US03 | Transferências | RN03.01–12 | ✅ 6 testes | ✅ 6 testes | ✅ Feature |
-| US04 | Depósitos | RN04.01–08 | ✅ 4 testes | ✅ 3 testes | ✅ Feature |
-| US05 | Pix | RN05.01–03 | ✅ 1 teste | ✅ 2 testes | ✅ Feature |
-| US06 | Extrato | RN06.01–07 | ✅ 1 teste | ✅ 2 testes | ✅ Feature |
-| US07 | Perfil | RN07.01–07 | ✅ 4 testes | ✅ 3 testes | ✅ Feature |
+| US | Módulo | RNs | API | E2E | BDD | Status |
+|----|--------|-----|-----|-----|-----|--------|
+| US01 | Cadastro | RN01.01–07 | 9 testes | 4 testes | Feature | Coberta |
+| US02 | Login | RN02.01–07 | 11 testes | 4 testes | Feature | Coberta |
+| US03 | Transferências | RN03.01–12 | 9 testes | 6 testes | Feature | Coberta com falhas conhecidas |
+| US04 | Depósitos | RN04.01–08 | 7 testes | 3 testes | Feature | Coberta |
+| US05 | Pix | RN05.01–03 | 5 testes | 2 testes | Feature | Coberta |
+| US06 | Extrato | RN06.01–07 | 8 testes | 2 testes | Feature | Coberta |
+| US07 | Perfil | RN07.01–07 | 9 testes | 3 testes | Feature | Coberta |
 
 ---
 
-**Elaborado por:** Marcelo Ferreira  
-**Última atualização:** Maio de 2026
+## Auditoria de Critérios de Aceite
+
+| RN | Resultado | Observação |
+|----|-----------|------------|
+| RN01 | Coberta | Campos obrigatórios, senha, duplicidade e saldo inicial automatizados |
+| RN02 | Coberta | Login, credenciais inválidas e rotas sem token automatizados |
+| RN03 | Parcialmente estabilizada | Critérios cobertos, mas RN03.05 e RN03.10 têm falhas abertas |
+| RN04 | Coberta | Limites, conta destino e depósito com sucesso automatizados; rollback segue exploratório |
+| RN05 | Coberta | QR/Pix simulado, débito e registro em extrato cobertos |
+| RN06 | Coberta | Saldo, extrato, paginação/filtros e home cobertos |
+| RN07 | Coberta | Nome, senha atual, nova senha e UI por abas cobertos |
+
+---
+
+**Elaborado por:** Marcelo Ferreira
+**Última atualização:** 02/05/2026

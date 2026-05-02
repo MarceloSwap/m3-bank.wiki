@@ -1,115 +1,124 @@
-# 6. Reporte de Defeitos
+﻿# 6. Reporte de Defeitos
 
-**M3 Bank** **Registro de Defeitos / Bugs** **Versão:** 1.1  
-**Data:** 28 de abril de 2026  
-**Testador:** Marcelo Ferreira  
-**Mentoria:** Turma 2 – Júlio de Lima  
+**M3 Bank** | **Registro de Defeitos / Bugs** | **Versão:** 2.0
+**Data:** 02 de maio de 2026
+**Testador:** Marcelo Ferreira
+**Mentoria:** Turma 2 – Júlio de Lima
 **Baseado em:** ISO/IEC/IEEE 29119-3 + Ferramentas de Gestão de Defeitos
 
 ---
 
 ## Introdução
 
-Esta página serve como **central de registro de defeitos** encontrados durante a execução dos testes (manuais, exploratórios e automatizados).
+Esta página centraliza os defeitos encontrados durante testes manuais, exploratórios e automatizados. Cada defeito registra comportamento esperado, comportamento atual, rastreabilidade e status.
 
-Cada defeito é documentado utilizando o padrão da norma ISO 29119-3 para garantir clareza na reprodução e correção pelos desenvolvedores.
-
-**Status atual:** Em andamento (defeitos adicionados conforme execução)
+**Status atual:** Em andamento, com dois defeitos ativos derivados da execução real de automação.
 
 ---
 
-## Defeitos Registrados (Auditoria de API e Swagger)
+## Defeitos Registrados
 
-### Defeito #004 - Vulnerabilidade de Segurança (BOLA/IDOR) na rota GET /accounts
+### Defeito #001 - Token especial inconsistente em transferências acima de R$ 5.000,00
 
-**Identificador:** DEF-004  
-**Título:** Exposição indevida de dados de terceiros na listagem de contas
-
-**Testador:** Marcelo Ferreira  
-**Data e Hora:** 28/04/2026 - 14:00
-
-**Resultado Esperado:** A rota `GET /accounts` (Lista as contas ativas) deve ser restrita apenas a usuários com perfil de Administrador ou retornar apenas dados públicos anonimizados.
-
-**Resultado Atual:** Qualquer usuário autenticado com um token JWT válido pode listar todas as contas ativas do banco, visualizando nomes de titulares e números de conta de outros clientes.
-
-**Prioridade:** Alta  
-**Severidade:** Crítica
-
-**Evidências:** - Endpoint: `GET /api/accounts`
-- Log da API: Retorno de Array de objetos contendo dados sensíveis de múltiplos usuários.
-
-**Informações sobre o Software:**
-- Ambiente: Local (MySQL)
-- Ferramenta: Supertest / Swagger UI
-
-**Rastreabilidade:**
-- Regra de Negócio: Segurança / Privacidade de Dados
-- Documentação: Swagger.js
-
+**Identificador:** DEF-001
+**Título:** Token de autorização não é solicitado/validado de forma consistente para valores altos
+**Origem:** Teste exploratório RN03
+**Prioridade:** Alta
+**Severidade:** Alta
+**Rastreabilidade:** RN03.05, TC-RN03-API-06, TC-RN03-E2E-004
 **Status:** Aberto
 
 ---
 
-### Defeito #005 - Omissão de Status de Erro (400 e 401) no Swagger
+### Defeito #002 - Mensagem de limite noturno fora do padrão visual
 
-**Identificador:** DEF-005  
-**Título:** Falta de documentação de erros 4xx nas rotas de criação e transação
-
-**Testador:** Marcelo Ferreira  
-**Data e Hora:** 28/04/2026 - 14:15
-
-**Resultado Esperado:** As rotas `POST /auth/register`, `/transfers`, `/deposits` e `/payments/pix/simulate` devem documentar os códigos de erro esperados (400, 401) e o schema de resposta `ErrorResponse`.
-
-**Resultado Atual:** O Swagger documenta apenas o status de sucesso `201 Created`, omitindo cenários de falha. Isso prejudica o desenvolvimento do Front-end e a integração entre sistemas.
-
-**Prioridade:** Média  
+**Identificador:** DEF-002
+**Título:** Mensagem de erro do limite noturno não segue padrão das demais mensagens
+**Origem:** Teste exploratório RN03
+**Prioridade:** Média
 **Severidade:** Média
+**Rastreabilidade:** RN03.10, TC-RN03-E2E-005
+**Status:** Aberto
 
+---
+
+### Defeito #003 - Conta inativa não validável pelo frontend
+
+**Identificador:** DEF-003
+**Título:** Não há caminho de UI para validar conta inativa em transferências
+**Origem:** Teste exploratório RN03
+**Prioridade:** Média
+**Severidade:** Média
+**Rastreabilidade:** RN03.01
+**Status:** Aberto
+
+---
+
+### Defeito #004 - Erro de status code na API para token inválido
+
+**Identificador:** DEF-004
+**Título:** API retorna 400 em vez de 401 ao bloquear transferência acima de R$ 5.000 com token inválido
+
+**Resultado Esperado:** Ao enviar token de autorização inválido em transferência acima de R$ 5.000,00, a API deve responder HTTP `401 Unauthorized`, mantendo consistência com a dimensão Authorization da heurística VADER.
+
+**Resultado Atual:** O teste automatizado `TC-RN03-API-07` falhou porque a API retornou HTTP `400 Bad Request` quando a asserção esperava HTTP `401 Unauthorized`.
+
+**Evidência:** Relatório Mocha/Mochawesome em `packages/tests/reports/api/api-report.json` com falha: `AssertionError: expected 400 to equal 401`.
+
+**Prioridade:** Alta
+**Severidade:** Média
+**Ambiente:** Local, API porta 3334, Mocha/Supertest
 **Rastreabilidade:**
-- Documentação: Swagger.js
+- Caso de Teste: TC-RN03-API-07
+- Regra de Negócio: RN03.05
+- Heurística VADER: Authorization, Errors
 
 **Status:** Aberto
 
 ---
 
-### Defeito #006 - Campo Fantasma na rota PUT /auth/profile
+### Defeito #005 - Erro de seletor no Cypress durante limite noturno
 
-**Identificador:** DEF-006  
-**Título:** Divergência de contrato entre Swagger e implementação no campo confirmNewPassword
+**Identificador:** DEF-005
+**Título:** Cypress não encontra elemento esperado no fluxo de limite noturno em execução headless
 
-**Testador:** Marcelo Ferreira  
-**Data e Hora:** 28/04/2026 - 14:30
+**Resultado Esperado:** Ao simular horário noturno e transferir R$ 1.000,01, a UI deve exibir mensagem compatível com "Valor excede o limite noturno permitido" ou "limite noturno".
 
-**Resultado Esperado:** O payload exigido no Swagger deve refletir exatamente o que o backend processa.
+**Resultado Atual:** O cenário `TC-RN03-E2E-005` falhou em execução headless porque o Cypress não encontrou o elemento/texto esperado para a validação do limite noturno.
 
-**Resultado Atual:** O Swagger indica que o campo `confirmNewPassword` é obrigatório para alteração de senha. No entanto, a análise do código (`authService.js`) mostra que a API ignora este campo e realiza a alteração apenas com `currentPassword` e `newPassword`.
+**Evidência:** Screenshot gerado em `packages/tests/ui/cypress/screenshots/RN03-transferencia.cy.js/` para o cenário `[TC-RN03-005] Transferencias - bloqueia valor acima do limite noturno`.
 
-**Prioridade:** Baixa  
-**Severidade:** Baixa
-
+**Prioridade:** Alta
+**Severidade:** Média
+**Ambiente:** Local, Frontend porta 3000, Cypress headless
 **Rastreabilidade:**
-- Regra de Negócio: RN07.04
-- Código Fonte: authService.js / swagger.js
+- Caso de Teste: TC-RN03-E2E-005
+- Regra de Negócio: RN03.10
+- Charter: 5.5 Investigação RN03.10 Limite Noturno Headless
 
 **Status:** Aberto
 
 ---
 
-## Template de Defeito (padrão ISO 29119-3)
+## Observação sobre defeitos históricos
 
-*Copie este bloco para novos registros:*
+Os achados anteriores de Swagger/BOLA/IDOR permanecem como riscos documentais/exploratórios, mas a numeração desta página foi reorganizada para refletir os defeitos ativos usados na auditoria atual da automação.
+
+---
+
+## Template de Defeito (ISO 29119-3)
 
 ```markdown
 ### Defeito #[ID] - [Título breve]
 
-**Identificador:** DEF-[ID]  
+**Identificador:** DEF-[ID]
 **Título:** [Descrição clara]
 
 **Resultado Esperado:** [Comportamento conforme RN]
 
 **Resultado Atual:** [Comportamento observado]
 
-**Prioridade:** [Alta / Média / Baixa]  
+**Prioridade:** [Alta / Média / Baixa]
 **Severidade:** [Crítica / Alta / Média / Baixa]
 
 **Rastreabilidade:**
@@ -117,3 +126,4 @@ Cada defeito é documentado utilizando o padrão da norma ISO 29119-3 para garan
 - Regra de Negócio: [RN]
 
 **Status:** Aberto
+```
