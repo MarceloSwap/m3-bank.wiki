@@ -42,7 +42,7 @@ O objetivo é demonstrar na prática o ciclo completo de **Testes de Software** 
 |--------|-----------|--------|--------|
 | API REST — Happy Path + Negativos (RN01–RN07) | Supertest + Mocha | 19 testes | ✅ 100% Pass |
 | Auditoria VADER (AUDIT01) | Supertest + Mocha | 12 testes | ✅ 100% Pass |
-| E2E Web (RN01–RN07) | Cypress | 23 testes | ✅ 100% Pass |
+| E2E Web (RN01–RN07) | Cypress | 24 testes | ✅ 95,83% Pass |
 | **Total** | | **54 testes** | ✅ |
 
 **Cobertura de RNs:** RN01 · RN02 · RN03 · RN04 · RN05 · RN06 · RN07 ✅  
