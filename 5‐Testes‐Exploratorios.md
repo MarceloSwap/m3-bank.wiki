@@ -1,8 +1,8 @@
 # 5. Testes Exploratórios (Test Charters - SBTM)
 
-**M3 Bank** | **Session-Based Test Management**<br>
-**Baseado em:** John Bach (2001) + ISO 29119-3<br>
-**Testador:** Marcelo Ferreira | **Mentoria:** Turma 2 - Júlio de Lima<br>
+**M3 Bank** | **Session-Based Test Management**
+**Baseado em:** John Bach (2001) + ISO 29119-3
+**Testador:** Marcelo Ferreira | **Mentoria:** Turma 2 - Júlio de Lima
 **Última atualização:** 06/05/2026
 
 ---
